@@ -1,3 +1,20 @@
+/* Favorit + Favorit Mono (ABC Dinamo) — TRIAL files, chosen Nov 2026.
+   Replace with licensed web fonts before the site moves to jdfigueroa.com. */
+@font-face {
+  font-family: "Favorit";
+  src: url("../fonts/ABCFavorit-Book-Trial.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Favorit Mono";
+  src: url("../fonts/ABCFavoritMono-Book-Trial.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* =====================================================
    FONTS
 

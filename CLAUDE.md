@@ -15,6 +15,16 @@ All links are relative, so the site works both under /repo-name/ and at the doma
 Originally built on Cargo 3 and converted in Nov 2026, so some class names and ids
 come from Cargo (see "Cargo leftovers" below).
 
+## Design (Nov 2026 redesign, from the Claude Design canvas "Selected Work layouts")
+- Fonts: Favorit (sans) + Favorit Mono (captions/tags), ABC Dinamo TRIAL files in assets/fonts/ (Juan chose to
+  use the trials on the preview; a web license is needed before the jdfigueroa.com switch-over).
+- Greens: --g1 #23ff57 (text, links, hover outline, footer bar), --g2 #2f9848 (captions, pills, dividers).
+- Titles (h2, cards): Regular 400, letter-spacing -0.03em, written case (not uppercase). Nav Regular, no tracking.
+- Home Selected Work = `.work-grid` of `a.card` (16:10 image in `.frame`, year `.caption`, `.card-title`, `.tag-row`),
+  2 columns with 1px --g2 dividers, 1 column on mobile. Hover: green outline + glow, dark overlay, starburst
+  icon (`.burst`, mask of assets/media/burst-icon.png tinted --g1). Touch: middle card gets `.is-scroll-active`.
+- Hero line `.hero-line` over the home hero image.
+
 ## Layout
 ```
 index.html            Home: hero, "Selected Work" grid (#work), Archive / Explore

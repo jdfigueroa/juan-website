@@ -11,12 +11,12 @@
 
   /* Fonts — see assets/css/fonts.css. Diatype is listed first so it is
      used automatically once you license it and add the @font-face rules. */
-  --font-sans: "Diatype Variable", "ABC Diatype", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-semimono: "Diatype Semi-Mono Variable", "ABC Diatype Semi-Mono", "JetBrains Mono", ui-monospace, monospace;
-  --font-mono: "Diatype Mono Variable", "ABC Diatype Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Favorit", "Diatype Variable", "ABC Diatype", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-semimono: "Favorit Mono", "Diatype Semi-Mono Variable", "ABC Diatype Semi-Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Favorit Mono", "Diatype Mono Variable", "ABC Diatype Mono", "JetBrains Mono", ui-monospace, monospace;
 
-  --green: #00ff40;
-  --green-dark: #077723;
+  --green: #23ff57;
+  --green-dark: #2f9848;
   --ink: #0b0b0b;
 }
 
@@ -207,9 +207,9 @@ body {
     --swatch-5: rgba(0, 0, 0, 0.25);
 	background-color: #c9c9c9;
 	--swatch-6: #666667;
-	--swatch-7: #00ff40;
+	--swatch-7: #23ff57;
 	--swatch-8: #343434;
-	--swatch-9: #077723;
+	--swatch-9: #2f9848;
 }
 
 html.mobile body {
@@ -222,7 +222,7 @@ a:active,
 }
 
 .page a.active {
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .page a.active::before {
@@ -279,7 +279,7 @@ hr {
 .bodycopy {
 	font-size: 1.3rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -290,7 +290,7 @@ hr {
 
 .bodycopy a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .bodycopy a:hover {
@@ -303,7 +303,7 @@ h1 {
 	margin: 0;
 	font-size: 4.25rem;
 	line-height: 1;
-	color: #00ff40;
+	color: #23ff57;
 	letter-spacing: -0.01em;
 	font-variation-settings: 'slnt' 0, 'MONO' 0;
 }
@@ -313,7 +313,7 @@ html.mobile h1 {
 }
 
 h1 a {
-	color: #00ff40;
+	color: #23ff57;
 	text-decoration: none;
 }
 
@@ -325,7 +325,7 @@ h2 {
 	font-style: normal;
 	font-weight: 720;
 	margin: 0;
-	color: #00ff41;
+	color: #23ff57;
 	font-size: 4rem;
 	line-height: 1;
 	letter-spacing: -0.004em;
@@ -338,7 +338,7 @@ html.mobile h2 {
 }
 
 h2 a {
-	color: #00ff41;
+	color: #23ff57;
 	text-decoration: none;
 }
 
@@ -348,7 +348,7 @@ h2 a:hover {
 .caption {
 	font-size: 1.2rem;
 	font-weight: 500;
-	color: #077723;
+	color: #2f9848;
 	font-family: var(--font-semimono);
 	font-style: normal;
 	line-height: 1.3;
@@ -359,7 +359,7 @@ h2 a:hover {
 
 .caption a {
 	text-decoration: none;
-	color: #077723;
+	color: #2f9848;
 }
 
 .caption a:hover {
@@ -414,7 +414,7 @@ html.mobile [id] .page-content {
 	--text-style: "BODY TEXT 1";
 	font-size: 1.6rem;
 	font-weight: 400;
-	color: #00ff41;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -432,7 +432,7 @@ html.mobile .body-text-1 {
 
 .body-text-1 a {
 	text-decoration: none;
-	color: #00ff41;
+	color: #23ff57;
 }
 
 .body-text-1 a:hover {
@@ -465,7 +465,7 @@ html.mobile .body-text-1 {
 	--text-style: "Nav Bar";
 	font-size: 1.50rem;
 	font-weight: 400;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-mono);
 	font-style: normal;
 	line-height: 1.1;
@@ -476,7 +476,7 @@ html.mobile .body-text-1 {
 
 .nav-bar a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .nav-bar a:hover {
@@ -509,7 +509,7 @@ html.mobile .body-text-1 {
 	--text-style: "MINI";
 	font-size: 1.4rem;
 	font-weight: 700;
-	color: #077723;
+	color: #2f9848;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -524,7 +524,7 @@ html.mobile .mini {
 
 .mini a {
 	text-decoration: none;
-	color: #077723;
+	color: #2f9848;
 }
 
 .mini a:hover {
@@ -535,7 +535,7 @@ html.mobile .mini {
 	--text-style: "MINI LIGHT";
 	font-size: 1rem;
 	font-weight: 500;
-	color: #077723;
+	color: #2f9848;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -546,7 +546,7 @@ html.mobile .mini {
 
 .mini-light a {
 	text-decoration: none;
-	color: #077723;
+	color: #2f9848;
 }
 
 .mini-light a:hover {
@@ -557,7 +557,7 @@ html.mobile .mini {
 	--text-style: "NAV BAR 2";
 	font-size: 1.4rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1;
@@ -572,7 +572,7 @@ html.mobile .nav-bar-2 {
 
 .nav-bar-2 a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .nav-bar-2 a:hover {
@@ -583,7 +583,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "ART DIR TEXT";
 	font-size: 1.4rem;
 	font-weight: 700;
-	color: #077723;
+	color: #2f9848;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -594,7 +594,7 @@ html.mobile .nav-bar-2 {
 
 .art-dir-text a {
 	text-decoration: none;
-	color: #077723;
+	color: #2f9848;
 }
 
 .art-dir-text a:hover {
@@ -627,7 +627,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "FOOTER SMALL";
 	font-size: 1.2rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 0.5;
@@ -638,7 +638,7 @@ html.mobile .nav-bar-2 {
 
 .footer-small a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .footer-small a:hover {
@@ -649,7 +649,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "Abajo Un poquito mas grande";
 	font-size: 2.80rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -660,7 +660,7 @@ html.mobile .nav-bar-2 {
 
 .abajo-un-poquito-mas-grande a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .abajo-un-poquito-mas-grande a:hover {
@@ -671,7 +671,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "Body Text Mobile";
 	font-size: 1.3rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -682,7 +682,7 @@ html.mobile .nav-bar-2 {
 
 .body-text-mobile a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .body-text-mobile a:hover {
@@ -693,7 +693,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "Text Archive Mobile";
 	font-size: 1.8rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.2;
@@ -704,7 +704,7 @@ html.mobile .nav-bar-2 {
 
 .bodycopy-archive-mobile a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .bodycopy-archive-mobile a:hover {
@@ -715,7 +715,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "NAV BAR MOBILE";
 	font-size: 2.05rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.1;
@@ -726,7 +726,7 @@ html.mobile .nav-bar-2 {
 
 .nav-bar-mobile a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .nav-bar-mobile a:hover {
@@ -742,9 +742,9 @@ html.mobile .nav-bar-2 {
 	line-height: 1;
 	letter-spacing: 0em;
 	font-variation-settings: 'slnt' 0, 'MONO' 0.5;
-	color: #077723;
+	color: #2f9848;
 	display: inline-block;
-	border-color: #077723;
+	border-color: #2f9848;
 	border-style: solid;
 	border-radius: 1.6rem;
 	padding-top: 0.7rem;
@@ -772,7 +772,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "Home Heading Multi";
 	font-size: 1.25rem;
 	font-weight: 700;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-mono);
 	font-style: normal;
 	line-height: 1;
@@ -783,7 +783,7 @@ html.mobile .nav-bar-2 {
 
 .home-heading-multi a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .home-heading-multi a:hover {
@@ -794,7 +794,7 @@ html.mobile .nav-bar-2 {
 	--text-style: "SELECTED WORK NEW YORK";
 	font-size: 1.3rem;
 	font-weight: 500;
-	color: #00ff40;
+	color: #23ff57;
 	font-family: var(--font-sans);
 	font-style: normal;
 	line-height: 1.45;
@@ -805,7 +805,7 @@ html.mobile .nav-bar-2 {
 
 .selected-work-new-york a {
 	text-decoration: none;
-	color: #00ff40;
+	color: #23ff57;
 }
 
 .selected-work-new-york a:hover {
@@ -856,7 +856,7 @@ html.mobile .nav-bar-2 {
 	font-style: normal;
 	line-height: 2.25;
 	letter-spacing: -0.049em;
-	color: #00ff40;
+	color: #23ff57;
 	display: inline-block;
 	
 	will-change: filter;
@@ -868,7 +868,7 @@ html.mobile .button-8 {
 }
 
 .button-8 a {
-	color: #00ff40;
+	color: #23ff57;
 	text-decoration: none;
 }
 
@@ -909,7 +909,7 @@ html.mobile .media {
 .nav-bar-2 a.active,
 .nav-bar-mobile a.active,
 .button-8 a.active {
-  color: #00FF40 !important;
+  color: #23ff57 !important;
 }
 
 /* Remove arrows from navigation links */
@@ -963,7 +963,7 @@ html.mobile .media {
 	border-radius: 0.0rem;
 	padding-left: 5.1rem;
 	padding-top: 5.3rem;
-	box-shadow: 0.0rem 0.0rem 0.89rem 0.15rem #00ff40;
+	box-shadow: 0.0rem 0.0rem 0.89rem 0.15rem #23ff57;
 	border-color: rgba(0, 0, 0, 0.85);
 	padding-right: 5.1rem;
 	padding-bottom: 4rem;
@@ -1014,7 +1014,7 @@ html.mobile .media {
 
   /* GREEN LINE — INSET FROM SIDES */
   background-image:
-    linear-gradient(#00ff40, #00ff40);
+    linear-gradient(#23ff57, #23ff57);
 
   background-size:
     calc(100% - 8.8rem) 1px;
@@ -1024,7 +1024,7 @@ html.mobile .media {
 
   background-repeat: no-repeat;
 	padding-bottom: 0rem;
-	background-color: #00ff40;
+	background-color: #23ff57;
 }
 
 
@@ -1100,13 +1100,13 @@ html.mobile [id="N3368705310"] .page-layout {
 
   box-sizing: border-box;
 
-  border-color: #00FF42;
+  border-color: #23ff57;
   border-radius: 10px !important;
 
   /* FULL IMAGE DARK OVERLAY */
   background-color: rgba(16, 16, 16, 0.54);
 
-  color: #00FF42;
+  color: #23ff57;
 
   font-family: var(--font-sans);
   font-size: 0.7rem;
@@ -1144,7 +1144,7 @@ html.mobile [id="N3368705310"] .page-layout {
   text-transform: uppercase;
   text-align: left;
 
-  color: #00FF42;
+  color: #23ff57;
 
   font-style: normal;
   font-variation-settings: 'slnt' 0, 'MONO' 0;
@@ -1192,7 +1192,7 @@ html.mobile [id="N3368705310"] .page-layout {
   text-transform: uppercase;
   text-align: left;
 
-  color: #00FF42;
+  color: #23ff57;
   text-decoration: none;
 
   font-style: normal;
@@ -1275,11 +1275,11 @@ html.mobile [id="N3368705310"] .page-layout {
 
   [id="L2400837117"] .media:hover,
   [id="L2400837117"] .hover-image:hover {
-    border-color: #00FF42;
+    border-color: #23ff57;
 
     box-shadow:
-      0 0 7px #00FF42,
-      0 0 1px #00FF42;
+      0 0 7px #23ff57,
+      0 0 1px #23ff57;
   }
 
 
@@ -1351,11 +1351,11 @@ html.mobile [id="N3368705310"] .page-layout {
 
   [id="L2400837117"] .media.is-scroll-active,
   [id="L2400837117"] .hover-image.is-scroll-active {
-    border-color: #00FF42;
+    border-color: #23ff57;
 
     box-shadow:
-      0 0 7px #00FF42,
-      0 0 1px #00FF42;
+      0 0 7px #23ff57,
+      0 0 1px #23ff57;
   }
 
 
@@ -1459,11 +1459,11 @@ html.mobile [id="N3368705310"] .page-layout {
   padding: 5%;
   box-sizing: border-box;
 
-  border-color: #00FF42;
+  border-color: #23ff57;
   border-radius: 2.4%;
 
   background-color: rgba(16, 16, 16, 0.54);
-  color: #00FF42;
+  color: #23ff57;
 
   font-family: var(--font-sans);
   font-size: 0.7rem;
@@ -1490,7 +1490,7 @@ html.mobile [id="N3368705310"] .page-layout {
   letter-spacing: 0;
   line-height: 1.2;
 
-  color: #00FF42;
+  color: #23ff57;
   text-align: left;
   font-style: normal;
   font-variation-settings: 'slnt' 0, 'MONO' 0;
@@ -1523,7 +1523,7 @@ html.mobile [id="N3368705310"] .page-layout {
   letter-spacing: 0.12em;
   line-height: 1.3;
 
-  color: #00FF42;
+  color: #23ff57;
   text-decoration: none;
   text-align: left;
 
@@ -1583,11 +1583,11 @@ html.mobile [id="N3368705310"] .page-layout {
 
   [id="D1283095044"] .media:hover,
   [id="D1283095044"] .hover-image:hover {
-    border-color: #00FF42;
+    border-color: #23ff57;
 
     box-shadow:
-      0 0 7px #00FF42,
-      0 0 1px #00FF42;
+      0 0 7px #23ff57,
+      0 0 1px #23ff57;
   }
 
   /* IMAGE ZOOM + BLUR */
@@ -1676,11 +1676,11 @@ html.mobile [id="D1283095044"] .page-layout {
 
   [id="D1283095044"] .media.is-scroll-active,
   [id="D1283095044"] .hover-image.is-scroll-active {
-    border-color: #00FF42;
+    border-color: #23ff57;
 
     box-shadow:
-      0 0 7px #00FF42,
-      0 0 1px #00FF42;
+      0 0 7px #23ff57,
+      0 0 1px #23ff57;
   }
 
 
@@ -1745,7 +1745,7 @@ html.mobile [id="D1283095044"] .page-layout {
 [id="W0120917068"] .page-content { padding: 10rem 4.4rem 7rem; }
 
 .info-bio { max-width: 75%; margin-bottom: 8rem; }
-.info-bio h1, .info-bio p { margin: 0; font-size: 4.25rem; font-weight: 418; line-height: 1.02; letter-spacing: -0.01em; color: #00ff40; }
+.info-bio h1, .info-bio p { margin: 0; font-size: 4.25rem; font-weight: 418; line-height: 1.02; letter-spacing: -0.01em; color: #23ff57; }
 .info-bio p { margin-top: 1.1em; }
 .info-label, html.mobile .info-label { margin: 0 0 1.4rem; font-size: 1.2rem; line-height: 1.3; font-weight: 500; letter-spacing: 0; text-transform: uppercase; }
 .info-clients, .info-exhibitions { list-style: none; margin: 0; padding: 0; }
@@ -1756,12 +1756,12 @@ html.mobile [id="D1283095044"] .page-layout {
   grid-template-columns: 3.4rem 1fr;
   align-items: baseline;
   padding: 0.9rem 0 1rem;
-  border-top: 1px solid #077723;
+  border-top: 1px solid #2f9848;
 }
-.info-name { font-size: 2.4rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; color: #00ff40; }
+.info-name { font-size: 2.4rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; color: #23ff57; }
 
-.info-exhibition { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 0 1.6rem; border-top: 1px solid #077723; }
-.info-ex-title { font-size: 1.6rem; font-weight: 500; line-height: 1.15; color: #00ff40; margin-bottom: 0.3rem; }
+.info-exhibition { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 0 1.6rem; border-top: 1px solid #2f9848; }
+.info-ex-title { font-size: 1.6rem; font-weight: 500; line-height: 1.15; color: #23ff57; margin-bottom: 0.3rem; }
 .info-year { white-space: nowrap; }
 
 html.mobile [id="W0120917068"] .page-content { padding: 15rem 2.2rem 5rem !important; }
@@ -1828,7 +1828,7 @@ html.mobile [id="O3471381827"] .page-layout {
 [id="O3471381827"] .cs,
 [id="O3471381827"] .cs .cu,
 [id="O3471381827"] .cs .cu * {
-  color: #00FF42 !important;
+  color: #23ff57 !important;
 
   transition: color 0.25s ease;
 }
@@ -1847,7 +1847,7 @@ html.mobile [id="O3471381827"] .page-layout {
 [id="O3471381827"] .cs:hover,
 [id="O3471381827"] .cs:hover .cu,
 [id="O3471381827"] .cs:hover .cu * {
-  color: #00ff40 !important;
+  color: #23ff57 !important;
 }
 
 
@@ -1866,7 +1866,7 @@ html.mobile [id="O3471381827"] .page-layout {
 [id="O3471381827"] .cs:nth-of-type(1) *,
 [id="O3471381827"] .cs:nth-of-type(26),
 [id="O3471381827"] .cs:nth-of-type(26) * {
-  color: #077723 !important;
+  color: #2f9848 !important;
 }
 
 
@@ -3373,3 +3373,69 @@ html.mobile [id="N3368705310"] .cu div { text-align: left !important; }
 /* tag pills under project titles — one consistent row everywhere */
 .tag-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; line-height: 1; }
 .tag-row .button-4 { white-space: nowrap; }
+
+
+/* =====================================================
+   NOV 2026 REDESIGN (from the "Selected Work layouts" canvas)
+   Fonts: Favorit + Favorit Mono · greens #23ff57 / #2f9848
+   ===================================================== */
+:root { --g1: #23ff57; --g2: #2f9848; }
+html { font-synthesis: none; }
+
+/* type: titles Regular, -0.03em, written case; nav Regular; body Book */
+h2 { font-weight: 400; letter-spacing: -0.03em; text-transform: none; }
+.button-8 { font-weight: 400; letter-spacing: 0; }
+.body-text-1, .info-bio h1, .info-bio p { font-weight: 400; }
+.caption, .button-4 { color: var(--g2); }
+.button-4 { border-color: var(--g2); }
+
+/* hero line */
+.hero-line {
+  position: absolute; z-index: 2; left: 4.4rem; top: 49%; margin: 0; max-width: 78rem;
+  font-family: var(--font-sans); font-size: 1.75rem; font-weight: 400; line-height: 1; color: var(--g1);
+}
+html.mobile .hero-line { left: 2.2rem; right: 2.2rem; top: auto; bottom: 4rem; font-size: 1.9rem; line-height: 1.15; }
+
+/* Selected Work: two-column cards */
+[id="L2400837117"] .page-content { padding-left: 0 !important; padding-right: 0 !important; box-shadow: none; }
+[id="L2400837117"] .page-layout { max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+.work-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 4.4rem 3.4rem; }
+.work-head .caption { margin: 0; letter-spacing: .02em; text-transform: uppercase; color: var(--g1); }
+.work-head a.caption:hover { opacity: .7; }
+.work-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--g2); border-top: 1px solid var(--g2); border-bottom: 1px solid var(--g2);
+}
+.work-grid .card { display: flex; flex-direction: column; background: #0b0b0b; padding: 3.4rem 4.4rem 4.8rem; color: var(--g1); }
+.work-grid .frame {
+  position: relative; display: block; overflow: hidden; border: 2px solid transparent; border-radius: 10px;
+  transition: border-color .35s ease, box-shadow .75s ease;
+}
+.work-grid .frame img { filter: none; transform: none !important; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: filter .45s ease; }
+.work-grid .burst {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: 10.2%; aspect-ratio: 548 / 598;
+  transform: translate(-50%, -50%) scale(.85); opacity: 0; pointer-events: none;
+  background: var(--g1);
+  -webkit-mask: url("../media/burst-icon.png") center / contain no-repeat;
+          mask: url("../media/burst-icon.png") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px var(--g1));
+  transition: opacity .35s ease, transform .45s ease;
+}
+.work-grid .card:hover .frame, .work-grid .card.is-scroll-active .frame,
+.work-grid .card:focus-visible .frame { border-color: var(--g1); box-shadow: 0 0 7px var(--g1), 0 0 1px var(--g1); }
+.work-grid .frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.work-grid .card:hover .frame::after, .work-grid .card.is-scroll-active .frame::after, .work-grid .card:focus-visible .frame::after { opacity: 1; }
+.work-grid .card:hover .burst, .work-grid .card.is-scroll-active .burst,
+.work-grid .card:focus-visible .burst { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.work-grid .card:focus-visible { outline: none; }
+.work-grid .card-year { margin-top: 2.4rem; letter-spacing: .02em; }
+.work-grid .card-title { display: block; margin-top: 1rem; font-family: var(--font-sans); font-size: 4rem; font-weight: 400; line-height: 1; letter-spacing: -0.03em; }
+.work-grid .tag-row { margin-top: 1.4rem; }
+html.mobile .work-head { padding: 0 2.2rem 2.4rem; }
+html.mobile .work-grid { grid-template-columns: minmax(0, 1fr); }
+html.mobile .work-grid .card { padding: 2.6rem 2.2rem 3.6rem; }
+html.mobile .work-grid .card-title { font-size: 3.2rem; }
+@media (prefers-reduced-motion: reduce) { .work-grid .frame, .work-grid img, .work-grid .burst { transition: none; } }
+html.mobile [id="L2400837117"] .pages .page-content, html.mobile .pages [id="L2400837117"] .page-content { padding-left: 0 !important; padding-right: 0 !important; }
+.work-head h2.caption, html.mobile .work-head h2.caption { font-family: var(--font-semimono); font-size: 1.2rem; font-weight: 500; line-height: 1.3; letter-spacing: .02em; }
+html.mobile .work-head .caption { font-size: 1.3rem; }

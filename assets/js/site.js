@@ -80,7 +80,7 @@
 
   /* ---------- home: on touch screens, highlight the thumbnail in the
      middle of the screen (port of your Cargo custom script) */
-  var homeThumbs = Array.prototype.slice.call(document.querySelectorAll('[id="L2400837117"] .thumbnail-index .media'));
+  var homeThumbs = Array.prototype.slice.call(document.querySelectorAll('.work-grid .card'));
   var coarse = window.matchMedia("(hover: none) and (pointer: coarse)");
   var scheduled = false;
   function updateActive() {
