@@ -81,6 +81,8 @@ Put new images in `assets/media/`. Prefer `.webp`/`.jpg` ≤ 2000px wide and ≤
 Always set `width`/`height` attributes (prevents layout jump).
 
 ## Checking work
+After changing style.css, fonts.css or site.js, bump the `?v=` version on their links in every page
+(regex over `*.html work/*.html`); otherwise browsers keep the old file for a while.
 Preview locally: `python3 -m http.server 8000` in the repo root. Check desktop (~1500px) and mobile (390px).
 Mobile layout is driven by `html.mobile` (≤680px), set in the `<head>` script and site.js.
 
