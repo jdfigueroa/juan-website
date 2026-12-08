@@ -25,6 +25,15 @@ come from Cargo (see "Cargo leftovers" below).
   icon (`.burst`, mask of assets/media/burst-icon.png tinted --g1). Touch: middle card gets `.is-scroll-active`.
 - Hero line `.hero-line` over the home hero image.
 
+## Home page (Dec 2026, from Juan's "webfix" PDF)
+index.html has its own markup and loads only fonts.css + **assets/css/home.css** (not style.css).
+Sizes are the 1920px design values × `--u` (scales with the window); mobile block at the end.
+Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information",
+hero, "Selected Work" header (Commercial/Artwork are static labels for now), 8 curated cards in
+`.work-grid` (title + year + pills), "Projects Archive" link, footer that ends on its bottom rule.
+Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
+files — only the Book trials exist, so weights 300/500/700 render as Book for now.
+
 ## Layout
 ```
 index.html            Home: hero, "Selected Work" grid (#work), Archive / Explore

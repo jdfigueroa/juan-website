@@ -49,7 +49,9 @@
       el.textContent = f
         .replace("{hour}", pad(now.getHours()))
         .replace("{minute}", pad(now.getMinutes()))
-        .replace("{second}", pad(now.getSeconds()));
+        .replace("{second}", pad(now.getSeconds()))
+        .replace("{h12}", String(now.getHours() % 12 || 12))
+        .replace("{ampm}", now.getHours() < 12 ? "AM" : "PM");
     });
   }
   tick();
