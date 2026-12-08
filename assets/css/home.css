@@ -91,18 +91,23 @@ img { display: block; max-width: 100%; }
   outline: 1px solid transparent; transition: outline-color .2s, box-shadow .2s;
   background: #000;
 }
+/* Two separate layers so the scroll parallax and the hover zoom never fight:
+   .pan  = taller than the frame, moved up/down by home-anim.js (smoothed in JS, no scaling)
+   img   = only the hover zoom + blur, on one long, soft ease */
+.pan {
+  position: absolute; left: 0; right: 0; top: -9%; bottom: -9%;
+  transform: translate3d(0, var(--py, 0px), 0); will-change: transform;
+}
 .frame img {
   width: 100%; height: 100%; object-fit: cover;
-  /* --py / --ps are only set by the scroll-animation test (home-anim.js); --hs is the hover zoom */
-  transform: translate3d(0, var(--py, 0%), 0) scale(calc(var(--ps, 1) * var(--hs, 1)));
-  transform-origin: center;
-  transition: transform .6s ease, filter .45s ease;
+  transform: scale(1); transform-origin: center;
+  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), filter 1.2s cubic-bezier(.22, 1, .36, 1);
 }
 /* zoom + blur (from the Cargo site): desktop hover zooms and blurs, touch highlight only blurs */
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .frame img { --hs: 1.06; filter: blur(1px) brightness(.9); }
+  .card:hover .frame img { transform: scale(1.06); filter: blur(1px) brightness(.9); }
 }
-.card:focus-visible .frame img { --hs: 1.06; filter: blur(1px) brightness(.9); }
+.card:focus-visible .frame img { transform: scale(1.06); filter: blur(1px) brightness(.9); }
 .card.is-scroll-active .frame img { filter: blur(1px) brightness(.9); }
 .frame::after {
   content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.6);
@@ -134,41 +139,13 @@ img { display: block; max-width: 100%; }
   font-family: var(--mono); font-size: max(calc(15 * var(--u)), 9px); text-transform: uppercase; line-height: 1;
 }
 
-/* ---------- scroll animation TEST (home-anim.js, only with ?anim=… in the URL) */
-/* tilt: frame starts leaning back and lies flat as it scrolls up */
-.anim-tilt .frame {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) scale(var(--sc, 1));
-  transform-origin: 50% 50%; will-change: transform;
+/* ---------- cards rise in as they enter (home-anim.js adds .in-view) */
+.motion .work-grid .card {
+  opacity: 0; transform: translateY(calc(80 * var(--u)));
+  transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1);
 }
-/* window: image opens from the corner nearest the middle */
-.anim-window .work-grid .card .frame {
-  clip-path: inset(0 0 60% 60% round calc(20 * var(--u)));
-  transition: clip-path 1.4s cubic-bezier(.76, 0, .2, 1), outline-color .2s, box-shadow .2s;
-}
-.anim-window .work-grid .card:nth-child(even) .frame { clip-path: inset(0 60% 60% 0 round calc(20 * var(--u))); transition-delay: .12s, 0s, 0s; }
-.anim-window .work-grid .card.in-view .frame { clip-path: inset(0 0 0 0 round calc(20 * var(--u))); }
-html.mobile.anim-window .work-grid .card .frame { clip-path: inset(0 0 60% 60% round 10px); }
-html.mobile.anim-window .work-grid .card:nth-child(even) .frame { clip-path: inset(0 60% 60% 0 round 10px); }
-html.mobile.anim-window .work-grid .card.in-view .frame { clip-path: inset(0 0 0 0 round 10px); }
-/* parallax: image drifts inside the frame, cards rise in */
-.anim-parallax .frame img { --ps: 1.16; transition: transform .25s ease-out, filter .45s ease; }
-.anim-parallax .work-grid .card { opacity: 0; transform: translateY(calc(80 * var(--u))); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
-.anim-parallax .work-grid .card:nth-child(even) { transition-delay: .12s; }
-.anim-parallax .work-grid .card.in-view { opacity: 1; transform: none; }
-/* the test switcher */
-.anim-switch {
-  position: fixed; z-index: 50; left: 50%; bottom: 16px; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px;
-  background: rgba(14, 15, 14, .9); border: 1px solid var(--green); border-radius: 999px;
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  font: 12px/1 var(--mono); text-transform: uppercase; white-space: nowrap;
-}
-.anim-switch span { margin-right: 6px; opacity: .7; }
-.anim-switch button {
-  font: inherit; text-transform: inherit; color: var(--green); background: none;
-  border: 1px solid transparent; border-radius: 999px; padding: 7px 11px; cursor: pointer;
-}
-.anim-switch button[aria-pressed="true"] { background: var(--green); color: var(--bg); }
+.motion .work-grid .card:nth-child(even) { transition-delay: .12s; }
+.motion .work-grid .card.in-view { opacity: 1; transform: none; }
 
 /* ---------- Projects Archive link */
 .archive-link {

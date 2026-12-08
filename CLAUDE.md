@@ -28,12 +28,14 @@ come from Cargo (see "Cargo leftovers" below).
 ## Home page (Dec 2026, from Juan's "webfix" PDF)
 index.html has its own markup and loads only fonts.css + **assets/css/home.css** (not style.css).
 Sizes are the 1920px design values × `--u` (scales with the window); mobile block at the end.
-Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled). Card hover = Cargo zoom + blur (img scale 1.06, blur 1px) + dark overlay + burst; touch highlight = blur only.
+Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled). Card hover = Cargo zoom + blur (img scale 1.06, blur 1px, long soft ease) + dark overlay + burst; touch highlight = blur only.
 hero, "Selected Work" header with Commercial / Artwork filter buttons (site.js; `#artwork` in the URL opens
 Artwork). Two `.work-grid[data-cat]` lists: commercial (8 curated) and artwork (Still Life, Points in the Clouds,
 Where the Landscape Becomes Water, How Did I Get Here?, Portions of Territory, Nyksan: Sacrificio); cards = title + year + pills, "Projects Archive" link, footer that ends on its bottom rule.
-Scroll-animation TEST: assets/js/home-anim.js + `.anim-*` rules in home.css, off unless the URL has
-`?anim=tilt|window|parallax|none` (shows a switcher bar). Remove or make one default once Juan picks.
+Motion (assets/js/home-anim.js): parallax = each card image sits in a taller `.pan` (±9%) that JS moves
+with a smoothed follow (RANGE 0.08, EASE 0.085, no scaling); hover zoom+blur is only on the <img>
+(1.2s cubic-bezier(.22,1,.36,1)), so they never fight. Cards rise in (`html.motion` + `.in-view`).
+Off with prefers-reduced-motion. Card markup: `.frame > .pan > img` + `.burst`.
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 
