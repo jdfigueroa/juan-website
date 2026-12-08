@@ -75,6 +75,8 @@ img { display: block; max-width: 100%; }
   position: relative; display: block;
   padding: calc(60 * var(--u)) 0 calc(75 * var(--u));
 }
+/* the row rules and the middle divider are drawn by the left card, so they must not catch the mouse */
+.work-grid .card::before, .work-grid .card::after { pointer-events: none; }
 /* rule under every row */
 .work-grid .card:nth-child(odd)::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: 1px;
