@@ -32,6 +32,8 @@ Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figuer
 hero, "Selected Work" header with Commercial / Artwork filter buttons (site.js; `#artwork` in the URL opens
 Artwork). Two `.work-grid[data-cat]` lists: commercial (8 curated) and artwork (Still Life, Points in the Clouds,
 Where the Landscape Becomes Water, How Did I Get Here?, Portions of Territory, Nyksan: Sacrificio); cards = title + year + pills, "Projects Archive" link, footer that ends on its bottom rule.
+Scroll-animation TEST: assets/js/home-anim.js + `.anim-*` rules in home.css, off unless the URL has
+`?anim=tilt|window|parallax|none` (shows a switcher bar). Remove or make one default once Juan picks.
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 
