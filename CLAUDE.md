@@ -37,7 +37,9 @@ Rubio: Calla, Cultura Profética, Ela Minus & DJ Python) shown by the "See More"
 Motion (assets/js/home-anim.js): parallax = each card image sits in a taller `.pan` (±9%) that JS moves
 with a smoothed follow (RANGE 0.08, EASE 0.085, no scaling); hover zoom+blur is only on the <img>
 (1.2s cubic-bezier(.22,1,.36,1)), so they never fight. Cards rise in (`html.motion` + `.in-view`).
-Off with prefers-reduced-motion. Card markup: `.frame > .pan > img` + `.burst`.
+Footer landing (same file): when scrolling down stops with the footer partly shown (<85% hidden), glide to the
+bottom (easeInOutCubic, 450–900ms; cancelled by wheel/touch/keys). Hero is `.hero.clip` (fixed img clipped by
+`clip-path: inset(0)`, revealed/covered while scrolling). Off with prefers-reduced-motion. Card markup: `.frame > .pan > img` + `.burst`.
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 

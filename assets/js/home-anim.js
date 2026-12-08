@@ -61,6 +61,42 @@
   }, { threshold: [0, 0.15] });
   cards.forEach(function (c) { io.observe(c); });
 
+  /* ---------- footer landing: when you stop scrolling (going down) with only part of the
+     footer showing, glide the rest of the way so the page lands on its last line */
+  var foot = document.querySelector(".site-foot");
+  var lastY = window.scrollY, dir = 0, idle = null, anim = null;
+  function easeInOutCubic(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+  function glideTo(y) {
+    var from = window.scrollY, dist = y - from, t0 = null;
+    var dur = Math.min(900, Math.max(450, Math.abs(dist) * 1.6));
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      window.scrollTo(0, from + dist * easeInOutCubic(k));
+      anim = k < 1 ? requestAnimationFrame(step) : null;
+    }
+    anim = requestAnimationFrame(step);
+  }
+  if (foot) {
+    window.addEventListener("scroll", function () {
+      if (anim) return;
+      var y = window.scrollY;
+      if (y !== lastY) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      clearTimeout(idle);
+      idle = setTimeout(function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var left = max - window.scrollY;
+        // footer partly in view, less than ~85% of it still hidden, and we were heading down
+        if (dir > 0 && left > 2 && left < foot.offsetHeight * 0.85) glideTo(max);
+      }, 140);
+    }, { passive: true });
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+      window.addEventListener(ev, stopAnim, { passive: true });
+    });
+  }
+
   // the Commercial / Artwork filter swaps which grid is visible
   document.querySelectorAll(".work-head [data-filter]").forEach(function (b) {
     b.addEventListener("click", function () {

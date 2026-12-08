@@ -46,6 +46,9 @@ img { display: block; max-width: 100%; }
 /* ---------- hero */
 .hero { position: relative; height: calc(1172 * var(--u)); overflow: hidden; background: #000; }
 .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* clip: the image stays put while the page scrolls up over it (the hero box clips it) */
+.hero.clip { clip-path: inset(0); overflow: visible; }
+.hero.clip img { position: fixed; top: 0; left: 0; height: calc(1172 * var(--u)); will-change: transform; }
 
 /* ---------- Selected Work header */
 .work { padding: 0 var(--side); }
@@ -195,7 +198,7 @@ html.mobile .top-nav .nav-name { grid-column: 1; grid-row: 1; justify-self: star
 html.mobile .top-nav .nav-info { grid-column: 2; grid-row: 1; }
 html.mobile .top-nav .nav-work { grid-column: 1 / -1; grid-row: 2; }
 html.mobile .top-nav.is-scrolled { padding-top: 12px; padding-bottom: 12px; }
-html.mobile .hero { height: 72vh; }
+html.mobile .hero, html.mobile .hero.clip img { height: 72vh; }
 html.mobile .work-head { margin-top: 64px; padding-bottom: 16px; font-size: 12px; }
 html.mobile .work-head .filters { gap: 18px; }
 html.mobile .work-head .filters button { gap: 6px; }
