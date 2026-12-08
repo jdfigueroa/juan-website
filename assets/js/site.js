@@ -109,6 +109,14 @@
     schedule();
   }
 
+  /* ---------- home: nav gets a backing once the page is scrolled */
+  var topNav = document.querySelector(".top-nav");
+  if (topNav) {
+    var navState = function () { topNav.classList.toggle("is-scrolled", window.scrollY > 10); };
+    window.addEventListener("scroll", navState, { passive: true });
+    navState();
+  }
+
   /* ---------- home: Commercial / Artwork filter (#artwork in the URL opens Artwork) */
   var filterBtns = document.querySelectorAll(".work-head [data-filter]");
   function showCat(cat, push) {

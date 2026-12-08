@@ -28,7 +28,7 @@ come from Cargo (see "Cargo leftovers" below).
 ## Home page (Dec 2026, from Juan's "webfix" PDF)
 index.html has its own markup and loads only fonts.css + **assets/css/home.css** (not style.css).
 Sizes are the 1920px design values × `--u` (scales with the window); mobile block at the end.
-Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information",
+Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled),
 hero, "Selected Work" header with Commercial / Artwork filter buttons (site.js; `#artwork` in the URL opens
 Artwork). Two `.work-grid[data-cat]` lists: commercial (8 curated) and artwork (Still Life, Points in the Clouds,
 Where the Landscape Becomes Water, How Did I Get Here?, Portions of Territory, Nyksan: Sacrificio); cards = title + year + pills, "Projects Archive" link, footer that ends on its bottom rule.
