@@ -122,6 +122,8 @@
   function showCat(cat, push) {
     filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === cat)); });
     document.querySelectorAll(".work-grid[data-cat]").forEach(function (g) { g.hidden = g.dataset.cat !== cat; });
+    var more = document.querySelector(".more-link");
+    if (more) more.hidden = cat !== "commercial";
     if (push) history.replaceState(null, "", cat === "artwork" ? "#artwork" : location.pathname + location.search);
     if (typeof schedule === "function") schedule();
   }
@@ -130,6 +132,20 @@
       b.addEventListener("click", function () { showCat(b.dataset.filter, true); });
     });
     if (location.hash === "#artwork") showCat("artwork", false);
+  }
+
+  /* ---------- home: See More shows the extra commercial projects (and See Less hides them) */
+  var moreBtn = document.querySelector(".more-link");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () {
+      var open = moreBtn.getAttribute("aria-expanded") !== "true";
+      var extras = document.querySelectorAll(".work-grid .card.extra");
+      extras.forEach(function (c) { c.hidden = !open; });
+      moreBtn.setAttribute("aria-expanded", String(open));
+      moreBtn.querySelector("span").textContent = open ? "See Less" : "See More";
+      if (!open && moreBtn.getBoundingClientRect().top < 0) moreBtn.scrollIntoView({ block: "center" });
+      window.dispatchEvent(new Event("resize"));  // let the parallax measure the new cards
+    });
   }
 
   /* ---------- archive: whole row is clickable (port of your Cargo custom script) */
