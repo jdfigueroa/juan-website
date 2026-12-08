@@ -137,8 +137,8 @@ img { display: block; max-width: 100%; }
 /* ---------- scroll animation TEST (home-anim.js, only with ?anim=… in the URL) */
 /* tilt: frame starts leaning back and lies flat as it scrolls up */
 .anim-tilt .frame {
-  transform: perspective(1400px) rotateX(var(--rx, 0deg)) scale(var(--sc, 1));
-  transform-origin: 50% 100%; opacity: var(--fo, 1); will-change: transform;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) scale(var(--sc, 1));
+  transform-origin: 50% 50%; will-change: transform;
 }
 /* window: image opens from the corner nearest the middle */
 .anim-window .work-grid .card .frame {

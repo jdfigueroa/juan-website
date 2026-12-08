@@ -1,8 +1,8 @@
 /* =====================================================
    Home: scroll animation TEST for the project cards.
    Off unless the URL has ?anim=… :
-     ?anim=tilt      cards start tilted back and lie flat as they scroll up
-                     (like "Container Scroll Animation")
+     ?anim=tilt      cards start tilted back 20° and lie flat as they reach the
+                     middle of the screen (Aceternity "Container Scroll Animation")
      ?anim=window    images open like windows from the corner nearest the
                      middle each time they enter (like "Window Grid")
      ?anim=parallax  images drift inside their frames + cards rise in
@@ -32,12 +32,14 @@
       var frame = c.querySelector(".frame");
       var r = frame.getBoundingClientRect();
       if (mode === "tilt") {
-        // 0 when the frame's top is at the bottom of the screen, 1 once it's 75% up
-        var p = clamp((vh - r.top) / (vh * 0.75), 0, 1);
-        var e = 1 - Math.pow(1 - p, 3);
-        frame.style.setProperty("--rx", (28 * (1 - e)).toFixed(2) + "deg");
-        frame.style.setProperty("--sc", (0.86 + 0.14 * e).toFixed(4));
-        frame.style.setProperty("--fo", (0.25 + 0.75 * e).toFixed(3));
+        // values from the reference (Aceternity "Container Scroll"): rotateX 20° → 0,
+        // scale 1.05 → 1 (mobile 0.9 → 1), perspective 1000px, linear with scroll.
+        // 0 when the frame's top enters at the bottom, 1 when its centre reaches the screen centre
+        var start = vh, end = vh / 2 - r.height / 2;
+        var p = clamp((start - r.top) / (start - end), 0, 1);
+        var mob = root.classList.contains("mobile");
+        frame.style.setProperty("--rx", (20 * (1 - p)).toFixed(2) + "deg");
+        frame.style.setProperty("--sc", ((mob ? 0.9 : 1.05) + ((mob ? 1 : 1) - (mob ? 0.9 : 1.05)) * p).toFixed(4));
       } else if (mode === "parallax") {
         // -1 (frame below centre) … 1 (above): image moves against the scroll
         var mid = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
@@ -56,7 +58,7 @@
     cards.forEach(function (c) {
       c.classList.remove("in-view");
       var f = c.querySelector(".frame");
-      ["--rx", "--sc", "--fo", "--py"].forEach(function (p) { f.style.removeProperty(p); });
+      ["--rx", "--sc", "--py"].forEach(function (p) { f.style.removeProperty(p); });
     });
     MODES.forEach(function (m) { root.classList.remove("anim-" + m); });
   }
