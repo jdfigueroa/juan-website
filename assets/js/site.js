@@ -117,35 +117,56 @@
     navState();
   }
 
-  /* ---------- home: Commercial / Artwork filter (#artwork in the URL opens Artwork) */
+  /* ---------- home: All / Commercial / Artwork filter + See More
+     One .work-grid holds every card (data-cat="commercial|artwork", .extra = behind See More).
+     layout() shows the right cards and marks the left one of each row (.is-left draws the
+     row rule and the middle divider; .is-solo = alone in the last row, no divider).
+     #commercial / #artwork in the URL open that filter. */
   var filterBtns = document.querySelectorAll(".work-head [data-filter]");
-  function showCat(cat, push) {
-    filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === cat)); });
-    document.querySelectorAll(".work-grid[data-cat]").forEach(function (g) { g.hidden = g.dataset.cat !== cat; });
-    var more = document.querySelector(".more-link");
-    if (more) more.hidden = cat !== "commercial";
-    if (push) history.replaceState(null, "", cat === "artwork" ? "#artwork" : location.pathname + location.search);
-    if (typeof schedule === "function") schedule();
-  }
-  if (filterBtns.length) {
-    filterBtns.forEach(function (b) {
-      b.addEventListener("click", function () { showCat(b.dataset.filter, true); });
-    });
-    if (location.hash === "#artwork") showCat("artwork", false);
-  }
-
-  /* ---------- home: See More shows the extra commercial projects (and See Less hides them) */
+  var gridCards = Array.prototype.slice.call(document.querySelectorAll(".work-grid .card"));
   var moreBtn = document.querySelector(".more-link");
-  if (moreBtn) {
-    moreBtn.addEventListener("click", function () {
-      var open = moreBtn.getAttribute("aria-expanded") !== "true";
-      var extras = document.querySelectorAll(".work-grid .card.extra");
-      extras.forEach(function (c) { c.hidden = !open; });
-      moreBtn.setAttribute("aria-expanded", String(open));
-      moreBtn.querySelector("span").textContent = open ? "See Less" : "See More";
-      if (!open && moreBtn.getBoundingClientRect().top < 0) moreBtn.scrollIntoView({ block: "center" });
-      window.dispatchEvent(new Event("resize"));  // let the parallax measure the new cards
+  var homeState = { cat: "all", more: false };
+  function layout() {
+    var shown = [];
+    gridCards.forEach(function (c) {
+      var vis = (homeState.cat === "all" || c.dataset.cat === homeState.cat) &&
+                (!c.classList.contains("extra") || homeState.more);
+      c.hidden = !vis;
+      c.classList.remove("is-left", "is-solo");
+      if (vis) shown.push(c);
     });
+    shown.forEach(function (c, i) {
+      if (i % 2 === 0) { c.classList.add("is-left"); if (i === shown.length - 1) c.classList.add("is-solo"); }
+    });
+    filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === homeState.cat)); });
+    if (moreBtn) {
+      var hasExtra = gridCards.some(function (c) {
+        return c.classList.contains("extra") && (homeState.cat === "all" || c.dataset.cat === homeState.cat);
+      });
+      moreBtn.hidden = !hasExtra;
+      moreBtn.setAttribute("aria-expanded", String(homeState.more));
+      moreBtn.querySelector("span").textContent = homeState.more ? "See Less" : "See More";
+    }
+    window.dispatchEvent(new Event("resize"));  // let the parallax / highlight re-measure
+  }
+  if (gridCards.length) {
+    filterBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        homeState.cat = b.dataset.filter;
+        history.replaceState(null, "", homeState.cat === "all" ? location.pathname + location.search : "#" + homeState.cat);
+        layout();
+      });
+    });
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        homeState.more = !homeState.more;
+        layout();
+        if (!homeState.more && moreBtn.getBoundingClientRect().top < 0) moreBtn.scrollIntoView({ block: "center" });
+      });
+    }
+    var h = location.hash.slice(1);
+    if (h === "commercial" || h === "artwork") homeState.cat = h;
+    layout();
   }
 
   /* ---------- archive: whole row is clickable (port of your Cargo custom script) */

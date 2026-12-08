@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
   font-size: max(calc(24 * var(--u)), 12px); line-height: 1; text-transform: uppercase;
 }
 .work-head h2 { margin: 0; font: inherit; }
-.work-head .filters { display: flex; gap: calc(110 * var(--u)); }
+.work-head .filters { display: flex; gap: calc(50 * var(--u)); }
 .work-head .filters button {
   display: inline-flex; align-items: center; gap: calc(12 * var(--u));
   background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
@@ -69,8 +69,9 @@ img { display: block; max-width: 100%; }
 }
 .work-head .filters button[aria-pressed="true"], .work-head .filters button:hover { opacity: 1; }
 .work-grid[hidden] { display: none; }
-.work-head .dot, .work-head .sq { width: 0.7em; height: 0.7em; background: var(--green); display: inline-block; }
+.work-head .dot, .work-head .sq, .work-head .tri { width: 0.7em; height: 0.7em; background: var(--green); display: inline-block; }
 .work-head .dot { border-radius: 50%; }
+.work-head .tri { width: 0.8em; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
 /* ---------- grid rows */
 .work-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(126 * var(--u)); }
@@ -81,12 +82,12 @@ img { display: block; max-width: 100%; }
 /* the row rules and the middle divider are drawn by the left card, so they must not catch the mouse */
 .work-grid .card::before, .work-grid .card::after { pointer-events: none; }
 /* rule under every row */
-.work-grid .card:nth-child(odd)::after {
+.work-grid .card.is-left::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: 1px;
   width: calc(200% + 126 * var(--u)); background: var(--green);
 }
 /* vertical divider between columns: 24 below the row line, 48 above the next */
-.work-grid .card:nth-child(odd)::before {
+.work-grid .card.is-left::before {
   content: ""; position: absolute; width: 1px; background: var(--green);
   right: calc(-63 * var(--u)); top: calc(24 * var(--u)); bottom: calc(48 * var(--u));
 }
@@ -149,7 +150,7 @@ img { display: block; max-width: 100%; }
   opacity: 0; transform: translateY(calc(80 * var(--u)));
   transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1);
 }
-.motion .work-grid .card:nth-child(even) { transition-delay: .12s; }
+.motion .work-grid .card:not(.is-left) { transition-delay: .12s; }
 .motion .work-grid .card.in-view { opacity: 1; transform: none; }
 
 /* ---------- See More / Projects Archive rows */
@@ -164,8 +165,7 @@ img { display: block; max-width: 100%; }
 .more-link[hidden] { display: none; }
 .work-grid .card[hidden] { display: none; }
 /* a lone card in the last row: no middle divider */
-.work-grid .card:nth-child(odd):last-child::before,
-.work-grid .card:nth-child(odd):has(+ .card[hidden])::before { content: none; }
+.work-grid .card.is-solo::before { content: none; }
 
 /* ---------- footer (page ends on its bottom rule) */
 .site-foot {
