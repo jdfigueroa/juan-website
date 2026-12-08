@@ -29,8 +29,9 @@ come from Cargo (see "Cargo leftovers" below).
 index.html has its own markup and loads only fonts.css + **assets/css/home.css** (not style.css).
 Sizes are the 1920px design values × `--u` (scales with the window); mobile block at the end.
 Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information",
-hero, "Selected Work" header (Commercial/Artwork are static labels for now), 8 curated cards in
-`.work-grid` (title + year + pills), "Projects Archive" link, footer that ends on its bottom rule.
+hero, "Selected Work" header with Commercial / Artwork filter buttons (site.js; `#artwork` in the URL opens
+Artwork). Two `.work-grid[data-cat]` lists: commercial (8 curated) and artwork (Still Life, Points in the Clouds,
+Where the Landscape Becomes Water, How Did I Get Here?, Portions of Territory, Nyksan: Sacrificio); cards = title + year + pills, "Projects Archive" link, footer that ends on its bottom rule.
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 

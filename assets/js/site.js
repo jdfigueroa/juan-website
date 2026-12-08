@@ -109,6 +109,21 @@
     schedule();
   }
 
+  /* ---------- home: Commercial / Artwork filter (#artwork in the URL opens Artwork) */
+  var filterBtns = document.querySelectorAll(".work-head [data-filter]");
+  function showCat(cat, push) {
+    filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === cat)); });
+    document.querySelectorAll(".work-grid[data-cat]").forEach(function (g) { g.hidden = g.dataset.cat !== cat; });
+    if (push) history.replaceState(null, "", cat === "artwork" ? "#artwork" : location.pathname + location.search);
+    if (typeof schedule === "function") schedule();
+  }
+  if (filterBtns.length) {
+    filterBtns.forEach(function (b) {
+      b.addEventListener("click", function () { showCat(b.dataset.filter, true); });
+    });
+    if (location.hash === "#artwork") showCat("artwork", false);
+  }
+
   /* ---------- archive: whole row is clickable (port of your Cargo custom script) */
   document.addEventListener("click", function (e) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
