@@ -28,7 +28,7 @@ come from Cargo (see "Cargo leftovers" below).
 ## Home page (Dec 2026, from Juan's "webfix" PDF)
 index.html has its own markup and loads only fonts.css + **assets/css/home.css** (not style.css).
 Sizes are the 1920px design values × `--u` (scales with the window); mobile block at the end.
-Green #4fff79 on #0e0f0e. Top nav "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled). Card hover = Cargo zoom + blur (img scale 1.06, blur 1px, long soft ease) + dark overlay + burst; touch highlight = blur only.
+Green #4fff79 on #0e0f0e. Top nav (styles in **assets/css/nav.css**, shared; also on work/brandcast-26.html as a test — other project pages still have the old Cargo headers) "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled). Card hover = Cargo zoom + blur (img scale 1.06, blur 1px, long soft ease) + dark overlay + burst; touch highlight = blur only.
 hero, "Selected Work" header with All (▲, default) / Commercial (●) / Artwork (■) filters (web_fix_3).
 One `.work-grid` holds every card with `data-cat="commercial|artwork"`: 8 featured commercial, 6 artwork, then
 7 `.extra` commercial (EP19, EP17, Music Graphics, EP16, Rubio: Calla, Cultura Profética, Ela Minus & DJ Python)
