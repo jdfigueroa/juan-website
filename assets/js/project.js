@@ -35,35 +35,16 @@
     info.style.transform = "translate3d(0," + Math.round(-40 * e) + "px,0)";
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  /* ---------- gallery parallax (slight, like the home page): each image drifts against
-     the scroll inside its frame. Up to 7% of the frame height each way; the image is scaled
-     1.18 in CSS so the edges never show. Direct (no extra smoothing) since smooth.js
-     already eases the scroll itself. */
+  /* ---------- gallery reveal: each image slides up + fades in once, when ~10% of it is on screen */
   var frames = Array.prototype.slice.call(document.querySelectorAll(".pf"));
-  var RANGE = 0.065, pTick = false, visible = new Set(), dpr = window.devicePixelRatio || 1;
-  function parallax() {
-    pTick = false;
-    var vh = window.innerHeight, list = [], i;
-    visible.forEach(function (f) { list.push(f); });
-    var rects = list.map(function (f) { return f.getBoundingClientRect(); });   // all reads first…
-    for (i = 0; i < list.length; i++) {                                           // …then all writes
-      var r = rects[i];
-      var t = (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2);
-      t = Math.max(-1, Math.min(1, t));
-      // whole device pixels only: fractional moves make the browser resample the image (= soft/blurry)
-      var px = Math.round(t * RANGE * r.height * dpr) / dpr;
-      list[i].firstElementChild.style.transform = "translate3d(0," + px + "px,0) scale(1.15)";
-    }
-  }
-  if (!reduce && frames.length) {
-    // only images on (or near) the screen are worked on
-    var vio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
-      parallax();
-    }, { rootMargin: "150px 0px" });
-    frames.forEach(function (f) { vio.observe(f); });
-    window.addEventListener("scroll", function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
-    window.addEventListener("resize", parallax);
+  if (!reduce && frames.length && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("reveal");
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+    frames.forEach(function (f) { rio.observe(f); });
   }
 
   setStick(); update();
