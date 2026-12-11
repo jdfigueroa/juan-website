@@ -30,6 +30,30 @@
     info.style.transform = "translate3d(0," + (-60 * e).toFixed(1) + "px,0)";
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  /* ---------- gallery parallax (slight, like the home page): each image drifts against
+     the scroll inside its frame. Up to 7% of the frame height each way; the image is scaled
+     1.18 in CSS so the edges never show. Direct (no extra smoothing) since smooth.js
+     already eases the scroll itself. */
+  var frames = Array.prototype.slice.call(document.querySelectorAll(".pf"));
+  var RANGE = 0.07, pTick = false;
+  function parallax() {
+    pTick = false;
+    var vh = window.innerHeight;
+    frames.forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var t = (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2);
+      t = Math.max(-1, Math.min(1, t));
+      f.firstElementChild.style.setProperty("--py", (t * RANGE * r.height).toFixed(1) + "px");
+    });
+  }
+  if (!reduce && frames.length) {
+    window.addEventListener("scroll", function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
+    window.addEventListener("resize", parallax);
+    window.addEventListener("load", parallax);
+    parallax();
+  }
+
   setStick(); update();
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { setStick(); onScroll(); });

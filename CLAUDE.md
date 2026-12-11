@@ -50,6 +50,7 @@ Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css
 Clip effect (assets/js/project.js): `.p-info` is sticky at `--stick` (under the nav, or lower if the block is taller
 than the screen) and `.p-cover` (gallery + pager, solid bg, z-index 2) slides up over it; the info dims/drifts up as covered. No snapping (removed at Juan's request). Smooth scrolling (assets/js/smooth.js, A24-style): wheel/trackpad sets a
 target and the page lerps to it (LERP 0.085); touch stays native; off with prefers-reduced-motion.
+Gallery parallax (project.js): every gallery img is wrapped in `figure.pf` (overflow hidden); img scale 1.18 and drifts ±7% of the frame height via --py.
 Markup: `.p-hero` (clipped fixed img, 1034 tall) → `.p-info` (`.p-left` cols 1–6: `.p-label` location, `h1.p-title`
 48px, `.p-tags` pills 42 tall, `.p-cred` client/agency pinned to the bottom so it shares a line with the last
 description line; `.p-right` cols 7–12: `.p-label` year, `.p-desc` 26px/1.33) → `.p-gallery` of `.g2` (two flex

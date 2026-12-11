@@ -66,6 +66,9 @@ p { margin: 0; }
 .g1 { margin-top: var(--gut); }
 .g2 + .g1, .g1 + .g2, .p-credits + .g1, .p-credits + .g2 { margin-top: calc(96 * var(--u)); }
 .p-gallery img { width: 100%; height: auto; }
+/* parallax: each image sits in a clipping frame and drifts inside it (project.js sets --py) */
+.pf { margin: 0; overflow: hidden; }
+.pf img { transform: translate3d(0, var(--py, 0px), 0) scale(1.18); transform-origin: center; will-change: transform; }
 .p-credits {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
   margin-top: calc(48 * var(--u));
