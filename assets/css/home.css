@@ -145,27 +145,7 @@ img { display: block; max-width: 100%; }
 /* a lone card in the last row: no middle divider */
 .work-grid .card.is-solo::before { content: none; }
 
-/* ---------- footer (page ends on its bottom rule) */
-.site-foot {
-  position: relative; margin: 0 var(--side);
-  height: calc(347 * var(--u));
-  border-bottom: 1px solid var(--green);
-  font-family: var(--mono); font-size: max(calc(24 * var(--u)), 10px); line-height: 1.333; text-transform: uppercase;
-}
-.site-foot > * { position: absolute; top: 50%; transform: translateY(-50%); }
-.site-foot .bio { left: calc(9 * var(--u)); margin: 0; }
-.site-foot .clock-ring {
-  left: calc(573 * var(--u)); width: calc(125 * var(--u)); height: calc(125 * var(--u));
-  min-width: 60px; min-height: 60px;
-  border: 1px solid var(--green); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: max(calc(22.6 * var(--u)), 10px);
-}
-.site-foot .f-email { left: calc(950 * var(--u)); }
-.site-foot .f-insta { left: calc(1209 * var(--u)); }
-.site-foot .f-rights { right: 0; }
-.site-foot .f-rights sup { font-size: 0.96em; vertical-align: 0.45em; line-height: 0; }
-.site-foot a:hover { opacity: .65; }
+/* footer: see foot.css (shared with project pages) */
 
 /* =====================================================
    MOBILE (≤680px)
@@ -188,13 +168,3 @@ html.mobile .card-year { font-size: 12px; }
 html.mobile .tag-row { margin-top: 10px; gap: 8px; }
 html.mobile .tag-row span { height: 24px; padding: 0 12px; font-size: 10px; }
 html.mobile .archive-link, html.mobile .more-link { padding: 28px 0 30px; font-size: 22px; }
-html.mobile .site-foot {
-  height: auto; padding: 40px 0; font-size: 13px;
-  display: grid; grid-template-columns: 1fr auto; gap: 24px 16px; align-items: center;
-}
-html.mobile .site-foot > * { position: static; transform: none; }
-html.mobile .site-foot .bio { grid-column: 1 / -1; }
-html.mobile .site-foot .clock-ring { grid-column: 2; grid-row: 2 / span 3; width: 84px; height: 84px; font-size: 13px; }
-html.mobile .site-foot .f-email { grid-column: 1; grid-row: 2; }
-html.mobile .site-foot .f-insta { grid-column: 1; grid-row: 3; }
-html.mobile .site-foot .f-rights { grid-column: 1; grid-row: 4; }

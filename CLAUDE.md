@@ -44,6 +44,16 @@ bottom (easeInOutCubic, 450–900ms; cancelled by wheel/touch/keys). Hero is `.h
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 
+## Project page v2 (Dec 2026, from Juan's final.pdf) — so far only work/brandcast-26.html
+Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css). Grid at 1920: 12 cols × 106,
+48 gutters, 60 margins (= 6 cols × 260). Nav uses `.top-nav.name-first` (name left · Work centre · Information).
+Markup: `.p-hero` (clipped fixed img, 1034 tall) → `.p-info` (`.p-left` cols 1–6: `.p-label` location, `h1.p-title`
+48px, `.p-tags` pills 42 tall, `.p-cred` client/agency pinned to the bottom so it shares a line with the last
+description line; `.p-right` cols 7–12: `.p-label` year, `.p-desc` 26px/1.33) → `.p-gallery` of `.g2` (two flex
+columns, images alternate left/right), `.g1` (full width), `.p-credits` (mono, cols 7–12) → `.p-pager` → footer.
+Colours: --green #4fff79, --dim #2f9848 (labels, pills, credits). Shared footer now lives in **assets/css/foot.css**.
+To convert another project page, copy brandcast-26.html and swap the content (old Cargo markup in git history).
+
 ## Layout
 ```
 index.html            Home: hero, "Selected Work" grid (#work), Archive / Explore
