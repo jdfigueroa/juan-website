@@ -35,7 +35,7 @@
      1.18 in CSS so the edges never show. Direct (no extra smoothing) since smooth.js
      already eases the scroll itself. */
   var frames = Array.prototype.slice.call(document.querySelectorAll(".pf"));
-  var RANGE = 0.07, pTick = false, visible = new Set();
+  var RANGE = 0.065, pTick = false, visible = new Set(), dpr = window.devicePixelRatio || 1;
   function parallax() {
     pTick = false;
     var vh = window.innerHeight, list = [], i;
@@ -45,8 +45,9 @@
       var r = rects[i];
       var t = (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2);
       t = Math.max(-1, Math.min(1, t));
-      list[i].firstElementChild.style.transform =
-        "translate3d(0," + (t * RANGE * r.height).toFixed(1) + "px,0) scale(1.18)";
+      // whole device pixels only: fractional moves make the browser resample the image (= soft/blurry)
+      var px = Math.round(t * RANGE * r.height * dpr) / dpr;
+      list[i].firstElementChild.style.transform = "translate3d(0," + px + "px,0) scale(1.15)";
     }
   }
   if (!reduce && frames.length) {
@@ -59,8 +60,6 @@
     window.addEventListener("scroll", function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
     window.addEventListener("resize", parallax);
   }
-  // smooth.js tells us right after it moves the page, so everything moves in the same frame
-  window.addEventListener("smoothscroll", function () { if (!reduce) { update(); parallax(); } });
 
   setStick(); update();
   window.addEventListener("scroll", onScroll, { passive: true });

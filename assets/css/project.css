@@ -68,7 +68,7 @@ p { margin: 0; }
 .p-gallery img { width: 100%; height: auto; }
 /* parallax: each image sits in a clipping frame and drifts inside it (project.js sets --py) */
 .pf { margin: 0; overflow: hidden; }
-.pf img { transform: scale(1.18); transform-origin: center; }
+.pf img { transform: scale(1.15); transform-origin: center; }
 .p-credits {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
   margin-top: calc(48 * var(--u));

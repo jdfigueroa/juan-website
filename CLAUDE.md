@@ -48,11 +48,10 @@ files — only the Book trials exist, so weights 300/500/700 render as Book for 
 Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css). Grid at 1920: 12 cols × 128,
 24 gutters (also the gallery gap; was 48 until Juan asked for tighter), 60 margins. Same nav as home (Work left · name centre · Information right).
 Clip effect (assets/js/project.js): `.p-info` is sticky at `--stick` (under the nav, or lower if the block is taller
-than the screen) and `.p-cover` (gallery + pager, solid bg, z-index 2) slides up over it; the info dims/drifts up as covered. No snapping (removed at Juan's request). Smooth scrolling (assets/js/smooth.js, A24-style): wheel/trackpad sets a
-target and the page lerps to it (LERP 0.085); touch stays native; off with prefers-reduced-motion.
-Gallery parallax (project.js): every gallery img is wrapped in `figure.pf` (overflow hidden); img scale 1.18 and drifts ±7% of
-the frame height (inline transform; only images near the screen, reads batched before writes). smooth.js fires a
-`smoothscroll` event right after each scrollTo so the clip + parallax update in the same frame (no jitter).
+than the screen) and `.p-cover` (gallery + pager, solid bg, z-index 2) slides up over it; the info dims/drifts up as covered. No snapping (removed at Juan's request). Eased smooth scrolling (assets/js/smooth.js) was tried and REMOVED: it made images look blurry
+while scrolling (fractional scroll positions). The file is still in the repo but not loaded.
+Gallery parallax (project.js): every gallery img is wrapped in `figure.pf` (overflow hidden); img scale 1.15 and drifts ±6.5% of
+the frame height, rounded to whole device pixels (fractional = blurry); only images near the screen, reads batched before writes.
 Performance: no backdrop-filter on the nav (solid rgba .94) and no blanket will-change — both caused jank.
 Markup: `.p-hero` (clipped fixed img, 1034 tall) → `.p-info` (`.p-left` cols 1–6: `.p-label` location, `h1.p-title`
 48px, `.p-tags` pills 42 tall, `.p-cred` client/agency pinned to the bottom so it shares a line with the last
