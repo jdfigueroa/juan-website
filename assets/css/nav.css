@@ -41,9 +41,3 @@ html.mobile .top-nav .nav-info { grid-column: 2; grid-row: 1; }
 html.mobile .top-nav .nav-work { grid-column: 1 / -1; grid-row: 2; }
 html.mobile .top-nav.is-scrolled { padding-top: 12px; padding-bottom: 12px; }
 
-/* project-page order (final.pdf): name left · Work centre · Information right */
-.top-nav.name-first .nav-name { grid-column: 1; grid-row: 1; justify-self: start; }
-.top-nav.name-first .nav-work { grid-column: 2; grid-row: 1; justify-self: center; }
-.top-nav.name-first .nav-info { grid-column: 3; grid-row: 1; }
-html.mobile .top-nav.name-first .nav-info { grid-column: 2; }
-html.mobile .top-nav.name-first .nav-work { grid-column: 1 / -1; grid-row: 2; justify-self: start; }

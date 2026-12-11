@@ -46,7 +46,9 @@ files — only the Book trials exist, so weights 300/500/700 render as Book for 
 
 ## Project page v2 (Dec 2026, from Juan's final.pdf) — so far only work/brandcast-26.html
 Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css). Grid at 1920: 12 cols × 106,
-48 gutters, 60 margins (= 6 cols × 260). Nav uses `.top-nav.name-first` (name left · Work centre · Information).
+48 gutters, 60 margins (= 6 cols × 260). Same nav as home (Work left · name centre · Information right).
+Clip effect (assets/js/project.js): `.p-info` is sticky at `--stick` (under the nav, or lower if the block is taller
+than the screen) and `.p-cover` (gallery + pager, solid bg, z-index 2) slides up over it; the info dims/drifts up as covered.
 Markup: `.p-hero` (clipped fixed img, 1034 tall) → `.p-info` (`.p-left` cols 1–6: `.p-label` location, `h1.p-title`
 48px, `.p-tags` pills 42 tall, `.p-cred` client/agency pinned to the bottom so it shares a line with the last
 description line; `.p-right` cols 7–12: `.p-label` year, `.p-desc` 26px/1.33) → `.p-gallery` of `.g2` (two flex

@@ -53,6 +53,12 @@ p { margin: 0; }
 .p-desc { font-size: max(calc(26 * var(--u)), 15px); line-height: 1.33; }
 .p-desc p + p { margin-top: 1.33em; }
 
+/* clip: the text module pins (sticky) and the gallery slides up over it, wiping it away.
+   project.js sets --stick so the whole module is visible before it pins, and dims it as it's covered. */
+.p-info { position: sticky; top: var(--stick, 0px); z-index: 1; will-change: transform, opacity; }
+.p-cover { position: relative; z-index: 2; margin-top: calc(126 * var(--u)); background: var(--bg); }
+.p-cover .p-gallery { margin-top: 0; }
+
 /* galleries */
 .p-gallery { padding: 0 var(--side); margin-top: calc(126 * var(--u)); }
 .g2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); align-items: start; }
@@ -91,7 +97,7 @@ html.mobile .p-label { margin-bottom: 10px; }
 html.mobile .p-tags { margin-top: 18px; gap: 8px; }
 html.mobile .p-cred { padding-top: 18px; line-height: 1.5; }
 html.mobile .p-right { margin-top: 40px; }
-html.mobile .p-gallery { margin-top: 48px; }
+html.mobile .p-cover { margin-top: 48px; }
 html.mobile .g2 { grid-template-columns: 1fr; row-gap: var(--gut); }
 html.mobile .p-credits { display: block; margin-top: 24px; line-height: 1.5; }
 html.mobile .g2 + .g1, html.mobile .g1 + .g2, html.mobile .p-credits + .g1, html.mobile .p-credits + .g2 { margin-top: 48px; }
