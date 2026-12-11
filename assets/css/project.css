@@ -10,7 +10,7 @@
   --bg: #0e0f0e;
   --u: min(calc(100vw / 1920), 1.25px);
   --side: calc(60 * var(--u));
-  --gut: calc(48 * var(--u));
+  --gut: calc(24 * var(--u));   /* grid gutter, also the gap between gallery images */
   --sans: "Favorit", "Inter", system-ui, sans-serif;
   --mono: "Favorit Mono", "JetBrains Mono", ui-monospace, monospace;
 }
@@ -93,7 +93,7 @@ p { margin: 0; }
 /* =====================================================
    MOBILE (≤680px): one column
    ===================================================== */
-html.mobile { --side: 16px; --gut: 16px; }
+html.mobile { --side: 16px; --gut: 10px; }
 html.mobile .p-hero, html.mobile .p-hero img { height: 72vh; }
 html.mobile .p-info { display: block; margin-top: 40px; }
 html.mobile .p-label { margin-bottom: 10px; }

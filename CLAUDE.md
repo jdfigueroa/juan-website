@@ -45,8 +45,8 @@ Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and 
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 
 ## Project page v2 (Dec 2026, from Juan's final.pdf) — so far only work/brandcast-26.html
-Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css). Grid at 1920: 12 cols × 106,
-48 gutters, 60 margins (= 6 cols × 260). Same nav as home (Work left · name centre · Information right).
+Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css). Grid at 1920: 12 cols × 128,
+24 gutters (also the gallery gap; was 48 until Juan asked for tighter), 60 margins. Same nav as home (Work left · name centre · Information right).
 Clip effect (assets/js/project.js): `.p-info` is sticky at `--stick` (under the nav, or lower if the block is taller
 than the screen) and `.p-cover` (gallery + pager, solid bg, z-index 2) slides up over it; the info dims/drifts up as covered. No snapping (removed at Juan's request). Smooth scrolling (assets/js/smooth.js, A24-style): wheel/trackpad sets a
 target and the page lerps to it (LERP 0.085); touch stays native; off with prefers-reduced-motion.
