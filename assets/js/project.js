@@ -21,13 +21,18 @@
   function update() {
     ticking = false;
     if (reduce) return;
-    var ir = info.getBoundingClientRect(), cr = cover.getBoundingClientRect();
-    // 0 = cover not touching yet … 1 = cover has passed the block's top
-    var p = (ir.bottom - cr.top) / ir.height;
+    var cr = cover.getBoundingClientRect();
+    var vh = window.innerHeight, h = info.offsetHeight;
+    var stick = parseFloat(getComputedStyle(info).top) || 0;   // where the text block sits once pinned
+    // Dimming starts early — as soon as the images come up from the bottom of the screen — and is
+    // done by the time they reach the middle of the pinned text, so it fades before it's covered.
+    var start = vh * 0.9;                        // cover top here → p = 0
+    var end = stick + h * 0.5;                   // cover top here → p = 1
+    var p = (start - cr.top) / (start - end);
     p = Math.max(0, Math.min(1, p));
-    var e = p * p;
-    info.style.opacity = (1 - 0.7 * e).toFixed(3);
-    info.style.transform = "translate3d(0," + (-60 * e).toFixed(1) + "px,0)";
+    var e = p * p * (3 - 2 * p);                 // smoothstep: soft at both ends
+    info.style.opacity = (1 - 0.88 * e).toFixed(3);
+    info.style.transform = "translate3d(0," + Math.round(-40 * e) + "px,0)";
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   /* ---------- gallery parallax (slight, like the home page): each image drifts against
