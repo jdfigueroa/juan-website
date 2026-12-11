@@ -17,6 +17,8 @@
     if (Math.abs(target - current) < 0.4) current = target;
     ours = true;
     window.scrollTo(0, current);
+    // let scroll-linked effects update in this same frame (no one-frame lag = no jitter)
+    window.dispatchEvent(new Event("smoothscroll"));
     if (current !== target) requestAnimationFrame(frame); else running = false;
   }
   window.addEventListener("wheel", function (e) {

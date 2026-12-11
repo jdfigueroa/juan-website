@@ -55,7 +55,7 @@ p { margin: 0; }
 
 /* clip: the text module pins (sticky) and the gallery slides up over it, wiping it away.
    project.js sets --stick so the whole module is visible before it pins, and dims it as it's covered. */
-.p-info { position: sticky; top: var(--stick, 0px); z-index: 1; will-change: transform, opacity; }
+.p-info { position: sticky; top: var(--stick, 0px); z-index: 1; }
 .p-cover { position: relative; z-index: 2; margin-top: calc(126 * var(--u)); background: var(--bg); }
 .p-cover .p-gallery { margin-top: 0; }
 
@@ -68,7 +68,7 @@ p { margin: 0; }
 .p-gallery img { width: 100%; height: auto; }
 /* parallax: each image sits in a clipping frame and drifts inside it (project.js sets --py) */
 .pf { margin: 0; overflow: hidden; }
-.pf img { transform: translate3d(0, var(--py, 0px), 0) scale(1.18); transform-origin: center; will-change: transform; }
+.pf img { transform: scale(1.18); transform-origin: center; }
 .p-credits {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
   margin-top: calc(48 * var(--u));

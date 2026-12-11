@@ -35,24 +35,32 @@
      1.18 in CSS so the edges never show. Direct (no extra smoothing) since smooth.js
      already eases the scroll itself. */
   var frames = Array.prototype.slice.call(document.querySelectorAll(".pf"));
-  var RANGE = 0.07, pTick = false;
+  var RANGE = 0.07, pTick = false, visible = new Set();
   function parallax() {
     pTick = false;
-    var vh = window.innerHeight;
-    frames.forEach(function (f) {
-      var r = f.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
+    var vh = window.innerHeight, list = [], i;
+    visible.forEach(function (f) { list.push(f); });
+    var rects = list.map(function (f) { return f.getBoundingClientRect(); });   // all reads first…
+    for (i = 0; i < list.length; i++) {                                           // …then all writes
+      var r = rects[i];
       var t = (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2);
       t = Math.max(-1, Math.min(1, t));
-      f.firstElementChild.style.setProperty("--py", (t * RANGE * r.height).toFixed(1) + "px");
-    });
+      list[i].firstElementChild.style.transform =
+        "translate3d(0," + (t * RANGE * r.height).toFixed(1) + "px,0) scale(1.18)";
+    }
   }
   if (!reduce && frames.length) {
+    // only images on (or near) the screen are worked on
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
+      parallax();
+    }, { rootMargin: "150px 0px" });
+    frames.forEach(function (f) { vio.observe(f); });
     window.addEventListener("scroll", function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
     window.addEventListener("resize", parallax);
-    window.addEventListener("load", parallax);
-    parallax();
   }
+  // smooth.js tells us right after it moves the page, so everything moves in the same frame
+  window.addEventListener("smoothscroll", function () { if (!reduce) { update(); parallax(); } });
 
   setStick(); update();
   window.addEventListener("scroll", onScroll, { passive: true });
