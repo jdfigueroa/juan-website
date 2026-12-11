@@ -59,23 +59,20 @@ p { margin: 0; }
 .p-cover { position: relative; z-index: 2; margin-top: calc(126 * var(--u)); background: var(--bg); }
 .p-cover .p-gallery { margin-top: 0; }
 
-/* galleries */
-.p-gallery { padding: 0 var(--side); margin-top: calc(126 * var(--u)); }
-.g2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); align-items: start; }
-.g2 > div { display: flex; flex-direction: column; gap: var(--gut); }
-.g1 { margin-top: var(--gut); }
-.g2 + .g1, .g1 + .g2, .p-credits + .g1, .p-credits + .g2 { margin-top: calc(96 * var(--u)); }
-.p-gallery img { width: 100%; height: auto; }
-/* reveal: each image slides up and fades in once, as it comes into view (project.js adds .in).
-   Only opacity + transform, whole pixels, one CSS transition per image — nothing runs while scrolling. */
-.pf { margin: 0; }
-.reveal .pf { opacity: 0; transform: translate3d(0, 48px, 0);
-  transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform 1.1s cubic-bezier(.22, 1, .36, 1); }
-.reveal .g2 > div + div .pf { transition-delay: .08s; }
-.reveal .pf.in { opacity: 1; transform: none; }
+/* galleries: rows that always line up.
+   .r2 = two images in equal halves (split on the column-7 line, like the text above), both cropped
+         to the pair's average shape (--ar) so their tops and bottoms align;
+   .rj = three+ images sized by their own shapes (flex-grow = width/height) so they share one height, no crop;
+   .r1 = one full-width image. Every gap, across and down, is the grid gutter. */
+.p-gallery { padding: 0 var(--side); display: flex; flex-direction: column; gap: var(--gut); }
+.row { display: flex; gap: var(--gut); }
+.row .pf { margin: 0; overflow: hidden; flex: 1 1 0; min-width: 0; }
+.r2 .pf { aspect-ratio: var(--ar); }
+.rj .pf, .r1 .pf { aspect-ratio: var(--own); }
+.row img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .p-credits {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
-  margin-top: calc(48 * var(--u));
+  margin: calc(24 * var(--u)) 0;
   font-family: var(--mono); font-size: max(calc(20 * var(--u)), 11px); line-height: calc(35 * var(--u));
   text-transform: uppercase; color: var(--dim);
 }
@@ -105,8 +102,8 @@ html.mobile .p-tags { margin-top: 18px; gap: 8px; }
 html.mobile .p-cred { padding-top: 18px; line-height: 1.5; }
 html.mobile .p-right { margin-top: 40px; }
 html.mobile .p-cover { margin-top: 48px; }
-html.mobile .g2 { grid-template-columns: 1fr; row-gap: var(--gut); }
-html.mobile .p-credits { display: block; margin-top: 24px; line-height: 1.5; }
-html.mobile .g2 + .g1, html.mobile .g1 + .g2, html.mobile .p-credits + .g1, html.mobile .p-credits + .g2 { margin-top: 48px; }
+html.mobile .p-credits { display: block; margin: 8px 0; line-height: 1.5; }
+html.mobile .row { flex-direction: column; }
+html.mobile .row .pf { flex: none; aspect-ratio: var(--own); }
 html.mobile .p-pager { margin-top: 72px; }
 html.mobile .p-pager a { padding: 24px 0 26px; }
