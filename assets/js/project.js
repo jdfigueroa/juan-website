@@ -41,7 +41,12 @@
     document.documentElement.classList.add("reveal");
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        // reveal the whole row at once, so images side by side always start together
+        var row = en.target.closest(".row");
+        (row ? Array.prototype.slice.call(row.querySelectorAll(".pf")) : [en.target]).forEach(function (f) {
+          f.classList.add("in"); rio.unobserve(f);
+        });
       });
     }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
     frames.forEach(function (f) { rio.observe(f); });

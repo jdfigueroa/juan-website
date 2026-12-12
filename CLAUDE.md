@@ -51,7 +51,7 @@ Clip effect (assets/js/project.js): `.p-info` is sticky at `--stick` (under the 
 than the screen) and `.p-cover` (gallery + pager, solid bg, z-index 2) slides up over it; the info fades (to 0.12, smoothstep) from when the images enter at 90% of the screen height until they reach the middle of the pinned text, drifting up 40px. No snapping (removed at Juan's request). Eased smooth scrolling (assets/js/smooth.js) was tried and REMOVED: it made images look blurry
 while scrolling (fractional scroll positions). The file is still in the repo but not loaded.
 Gallery reveal (project.js): every gallery img is wrapped in `figure.pf`; with `html.reveal` each one starts at opacity 0 /
-96px down (48 on mobile) and slides + fades in once (1.2–1.4s ease-out, 2nd/3rd in a row +.12s/+.24s) when 10% is on screen.
+96px down (48 on mobile) and slides + fades in once (1.2–1.4s ease-out) when 10% of any image in its row is on screen — the whole row triggers together; 2nd/3rd in a row +.12s/+.24s, except the first row after the description, which moves as one.
 The transition sits on `.pf.in` only, so hiding at load is instant. (These rules live with the gallery rows in project.css —
 an earlier rewrite of that block dropped them by accident; keep them when editing.) Replaced the parallax
 (Juan: lighter, no continuous motion while scrolling).
