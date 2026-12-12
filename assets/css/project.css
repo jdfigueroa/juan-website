@@ -38,11 +38,11 @@ p { margin: 0; }
   text-transform: uppercase; color: var(--dim); margin-bottom: calc(21 * var(--u));
 }
 .p-title { margin: 0; font-weight: 400; font-size: max(calc(48 * var(--u)), 26px); line-height: 1.15; letter-spacing: -0.01em; }
-.p-tags { display: flex; flex-wrap: wrap; gap: calc(20 * var(--u)); margin-top: calc(32 * var(--u)); }
+.p-tags { display: flex; flex-wrap: wrap; gap: calc(16 * var(--u)); margin-top: calc(32 * var(--u)); }  /* same pill sizes as the home cards */
 .p-tags span {
-  display: inline-flex; align-items: center; height: max(calc(42 * var(--u)), 26px); padding: 0 calc(30 * var(--u));
+  display: inline-flex; align-items: center; height: max(calc(34 * var(--u)), 22px); padding: 0 calc(23 * var(--u));
   border: 1px solid var(--dim); border-radius: 999px; color: var(--dim);
-  font-family: var(--mono); font-size: max(calc(19 * var(--u)), 10px); text-transform: uppercase; line-height: 1;
+  font-family: var(--mono); font-size: max(calc(15 * var(--u)), 9px); text-transform: uppercase; line-height: 1;
 }
 /* client / agency: pushed to the bottom so it shares a line with the description's last line */
 .p-cred {
@@ -99,6 +99,7 @@ html.mobile .p-hero, html.mobile .p-hero img { height: 72vh; }
 html.mobile .p-info { display: block; margin-top: 40px; }
 html.mobile .p-label { margin-bottom: 10px; }
 html.mobile .p-tags { margin-top: 18px; gap: 8px; }
+html.mobile .p-tags span { height: 24px; padding: 0 12px; font-size: 10px; }
 html.mobile .p-cred { padding-top: 18px; line-height: 1.5; }
 html.mobile .p-right { margin-top: 40px; }
 html.mobile .p-cover { margin-top: 48px; }
