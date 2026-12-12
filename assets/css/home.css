@@ -97,19 +97,11 @@ img { display: block; max-width: 100%; }
   content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.6);
   opacity: 0; transition: opacity .25s;
 }
-.burst {
-  position: absolute; z-index: 2; left: 50%; top: 50%; width: 10.2%; aspect-ratio: 548 / 598;
-  transform: translate(-50%, -50%) scale(.85); opacity: 0;
-  background: var(--green);
-  -webkit-mask: url("../media/burst-icon.png") center / contain no-repeat;
-          mask: url("../media/burst-icon.png") center / contain no-repeat;
-  transition: opacity .25s, transform .25s;
-}
+
 .card:hover .frame, .card.is-scroll-active .frame, .card:focus-visible .frame {
   outline-color: var(--green); box-shadow: 0 0 calc(24 * var(--u)) rgba(79,255,121,.35);
 }
 .card:hover .frame::after, .card.is-scroll-active .frame::after, .card:focus-visible .frame::after { opacity: 1; }
-.card:hover .burst, .card.is-scroll-active .burst, .card:focus-visible .burst { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .card:focus-visible { outline: none; }
 
 .card-line { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-top: calc(30 * var(--u)); }

@@ -28,7 +28,7 @@ come from Cargo (see "Cargo leftovers" below).
 ## Home page (Dec 2026, from Juan's "webfix" PDF)
 index.html has its own markup and loads only fonts.css + **assets/css/home.css** (not style.css).
 Sizes are the 1920px design values × `--u` (scales with the window); mobile block at the end.
-Green #4fff79 on #0e0f0e. Top nav (styles in **assets/css/nav.css**, shared; also on work/brandcast-26.html as a test — other project pages still have the old Cargo headers) "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled). Card hover = Cargo zoom + blur (img scale 1.06, blur 1px, long soft ease) + dark overlay + burst; touch highlight = blur only.
+Green #4fff79 on #0e0f0e. Top nav (styles in **assets/css/nav.css**, shared by home + all project pages; archive/info still have the old Cargo header) "Work: Selected / Archive · Juan David Figueroa© · Information" (fixed; gets a dark blurred backing via `.is-scrolled` once scrolled). Card hover = Cargo zoom + blur (img scale 1.06, blur 1px, long soft ease) + dark overlay (starburst removed Dec 2026); touch highlight = blur only.
 hero, "Selected Work" header with All (▲, default) / Commercial (●) / Artwork (■) filters (web_fix_3).
 One `.work-grid` holds every card with `data-cat="commercial|artwork"`: 8 featured commercial, 6 artwork, then
 7 `.extra` commercial (EP19, EP17, Music Graphics, EP16, Rubio: Calla, Cultura Profética, Ela Minus & DJ Python)
@@ -44,7 +44,7 @@ bottom (easeInOutCubic, 450–900ms; cancelled by wheel/touch/keys). Hero is `.h
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 
-## Project page v2 (Dec 2026, from Juan's final.pdf) — so far only work/brandcast-26.html
+## Project page v2 (Dec 2026, from Juan's final.pdf) — ALL 21 work/*.html pages (converted Dec 11 from the Cargo markup)
 Loads fonts.css + **assets/css/project.css** + nav.css + foot.css (not style.css). Grid at 1920: 12 cols × 128,
 24 gutters (also the gallery gap; was 48 until Juan asked for tighter), 60 margins. Same nav as home (Work left · name centre · Information right).
 Clip effect (assets/js/project.js): `.p-info` is sticky at `--stick` (under the nav, or lower if the block is taller
@@ -63,7 +63,12 @@ description line; `.p-right` cols 7–12: `.p-label` year, `.p-desc` 26px/1.33) 
 inline flex-grow = w/h so they share one height, no crop), `.row.r1` (full width); `.p-credits` (mono, full width cols 1–12) → `.p-pager` → footer.
 Each `figure.pf` carries `--own: w/h` (used on mobile, where rows stack). Pair images of similar shape when building rows.
 Colours: --green #4fff79, --dim #2f9848 (labels, pills, credits). Shared footer now lives in **assets/css/foot.css**.
-To convert another project page, copy brandcast-26.html and swap the content (old Cargo markup in git history).
+All pages were generated from the old Cargo markup by a one-off script (parse → rows): videos (Vimeo/YouTube) are `figure.pf.pv`
+with an iframe; panoramas (w/h ≥ 2.2) and videos get their own `.r1` row; a lone tall image/video is `.r1.half` (left half);
+music-graphics has no hero (`.p-info.no-hero`). New project: copy a similar page and hand-edit rows. The info-block fade never
+starts before the page is scrolled (so no-hero pages don't load dimmed).
+Old structure notes below ("Page anatomy", "Building blocks", "Adding a project") describe the pre-Dec Cargo markup — now only
+archive.html and info.html still use style.css / that markup.
 
 ## Layout
 ```

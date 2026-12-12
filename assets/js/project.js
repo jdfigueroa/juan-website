@@ -26,8 +26,10 @@
     var stick = parseFloat(getComputedStyle(info).top) || 0;   // where the text block sits once pinned
     // Dimming starts early — as soon as the images come up from the bottom of the screen — and is
     // done by the time they reach the middle of the pinned text, so it fades before it's covered.
-    var start = vh * 0.9;                        // cover top here → p = 0
+    // (never before the page is scrolled: on short-hero / no-hero pages the images already start high up)
+    var start = Math.min(vh * 0.9, cr.top + window.scrollY);   // cover top here → p = 0
     var end = stick + h * 0.5;                   // cover top here → p = 1
+    if (start - end < 40) { info.style.opacity = ""; info.style.transform = ""; return; }
     var p = (start - cr.top) / (start - end);
     p = Math.max(0, Math.min(1, p));
     var e = p * p * (3 - 2 * p);                 // smoothstep: soft at both ends
