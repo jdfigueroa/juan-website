@@ -36,7 +36,8 @@
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   /* ---------- gallery reveal: each image slides up + fades in once, when ~10% of it is on screen */
-  var frames = Array.prototype.slice.call(document.querySelectorAll(".pf"));
+  // (the first row is left out: it just slides up with the page over the text)
+  var frames = Array.prototype.slice.call(document.querySelectorAll(".p-gallery > .row:not(:first-child) .pf"));
   if (!reduce && frames.length && "IntersectionObserver" in window) {
     document.documentElement.classList.add("reveal");
     var rio = new IntersectionObserver(function (entries) {
