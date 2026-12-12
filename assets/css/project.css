@@ -69,7 +69,8 @@ p { margin: 0; }
 .row .pf { margin: 0; overflow: hidden; flex: 1 1 0; min-width: 0; }
 .r2 .pf { aspect-ratio: var(--ar); }
 .rj .pf, .r1 .pf { aspect-ratio: var(--own); }
-.row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.row img, .row video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pvid video { background: #000; }
 .row iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
 /* a lone tall/square image or video: half width on the left, so it doesn't fill a whole screen */
 .r1.half .pf { flex: 0 0 calc(50% - var(--gut) / 2); }

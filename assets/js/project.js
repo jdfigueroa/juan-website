@@ -63,6 +63,19 @@
     frames.forEach(function (f) { rio.observe(f); });
   }
 
+  /* ---------- looping videos (.pvid): play only while on screen (saves battery, keeps scrolling smooth) */
+  var vids = Array.prototype.slice.call(document.querySelectorAll(".pvid video"));
+  if (vids.length && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.01 });
+    vids.forEach(function (v) { v.muted = true; vio.observe(v); });
+  }
+
   setStick(); update();
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { setStick(); onScroll(); });
