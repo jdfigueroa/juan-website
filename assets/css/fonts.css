@@ -7,6 +7,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Favorit Pro Book (uploaded Dec 12, being compared on work/brandcast-26.html) */
+@font-face {
+  font-family: "Favorit Pro";
+  src: url("../fonts/FavoritPro-Book.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "Favorit Mono";
   src: url("../fonts/ABCFavoritMono-Book-Trial.woff") format("woff");
@@ -50,3 +58,14 @@
   font-display: swap;
 }
 */
+
+/* font comparison (brandcast-26 only): html.font-pro swaps the sans for Favorit Pro Book */
+html.font-pro { --sans: "Favorit Pro", "Inter", system-ui, sans-serif; }
+html.font-pro body, html.font-pro .top-nav { font-family: "Favorit Pro", "Inter", system-ui, sans-serif; }
+.font-switch {
+  position: fixed; z-index: 200; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 4px;
+  padding: 5px 5px 5px 12px; background: rgba(14,15,14,.94); border: 1px solid #4fff79; border-radius: 999px;
+  font: 12px/1 "Favorit Mono", monospace; color: #4fff79; text-transform: uppercase;
+}
+.font-switch button { font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; padding: 7px 10px; cursor: pointer; text-transform: uppercase; }
+.font-switch button[aria-pressed="true"] { background: #4fff79; color: #0e0f0e; }

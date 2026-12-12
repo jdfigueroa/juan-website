@@ -146,3 +146,5 @@ Mobile layout is driven by `html.mobile` (≤680px), set in the `<head>` script 
 - "Explore" on home has no destination.
 - Archive rows for projects that don't exist yet are plain text.
 - Diatype fonts would need a web license from Dinamo (see fonts.css).
+- Font test: Favorit Pro Book (assets/fonts/FavoritPro-Book.woff, from Juan Dec 12) is on brandcast-26 only, with a
+  bottom-left switcher (inline script) vs the Favorit Book trial; `html.font-pro` in fonts.css. Remove once he decides.

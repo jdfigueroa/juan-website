@@ -10,7 +10,7 @@
 <meta property="og:description" content="YouTube Brandcast 2026 brought live performances by Chappell Roan and Zara Larsson to Lincoln Center’s David Geffen Hall, with art direction and visual content tailored to each artist’s world.">
 <meta property="og:image" content="https://jdfigueroa.com/assets/media/a314165691-Chapell.webp">
 <script>document.documentElement.classList.toggle('mobile', innerWidth <= 680);</script>
-<link rel="stylesheet" href="../assets/css/fonts.css?v=20261211a">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261212a">
 <link rel="stylesheet" href="../assets/css/project.css?v=20261211y">
 <link rel="stylesheet" href="../assets/css/nav.css?v=20261211i">
 <link rel="stylesheet" href="../assets/css/foot.css?v=20261211a">
@@ -68,5 +68,22 @@
 <a class="f-insta" href="https://www.instagram.com/YOUR_HANDLE/" target="_blank" rel="noopener noreferrer">Instagram</a>
 <span class="f-rights">All rights reserved<sup>©</sup></span>
 </footer>
+<script>
+/* Font comparison: Favorit Pro Book (default here) vs the Favorit Book trial used on the rest of the site. ?font=old opens the trial. */
+(function () {
+  var root = document.documentElement;
+  var pro = new URLSearchParams(location.search).get("font") !== "old";
+  var bar = document.createElement("div");
+  bar.className = "font-switch";
+  bar.innerHTML = '<span>Font:</span><button type="button" data-f="pro">Favorit Pro Book</button><button type="button" data-f="old">Favorit Book (trial)</button>';
+  document.body.appendChild(bar);
+  function set(p) {
+    pro = p; root.classList.toggle("font-pro", p);
+    bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.f === "pro") === p)); });
+  }
+  bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) set(b.dataset.f === "pro"); });
+  set(pro);
+})();
+</script>
 </body>
 </html>
