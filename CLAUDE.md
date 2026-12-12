@@ -58,7 +58,7 @@ Markup: `.p-hero` (clipped fixed img, 1034 tall) → `.p-info` (`.p-left` cols 1
 48px, `.p-tags` pills 42 tall, `.p-cred` client/agency pinned to the bottom so it shares a line with the last
 description line; `.p-right` cols 7–12: `.p-label` year, `.p-desc` 26px/1.33) → `.p-gallery` of aligned rows, every gap = gutter:
 `.row.r2` (two equal halves split on the column-7 line, both cropped to the pair's average shape `--ar`), `.row.rj` (3+ images,
-inline flex-grow = w/h so they share one height, no crop), `.row.r1` (full width); `.p-credits` (mono, cols 7–12) → `.p-pager` → footer.
+inline flex-grow = w/h so they share one height, no crop), `.row.r1` (full width); `.p-credits` (mono, cols 1–6, left-aligned) → `.p-pager` → footer.
 Each `figure.pf` carries `--own: w/h` (used on mobile, where rows stack). Pair images of similar shape when building rows.
 Colours: --green #4fff79, --dim #2f9848 (labels, pills, credits). Shared footer now lives in **assets/css/foot.css**.
 To convert another project page, copy brandcast-26.html and swap the content (old Cargo markup in git history).
