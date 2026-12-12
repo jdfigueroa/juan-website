@@ -61,6 +61,7 @@ Markup: `.p-hero` (clipped fixed img, 1034 tall) → `.p-info` (`.p-left` cols 1
 description line; `.p-right` cols 7–12: `.p-label` year, `.p-desc` 26px/1.33) → `.p-gallery` of aligned rows, every gap = gutter:
 `.row.r2` (two equal halves split on the column-7 line, both cropped to the pair's average shape `--ar`), `.row.rj` (3+ images,
 inline flex-grow = w/h so they share one height, no crop), `.row.r1` (full width); `.p-credits` (mono, full width cols 1–12) → `.p-pager` → footer.
+Short silent loops = self-hosted `figure.pf.pvid > video[autoplay muted loop playsinline]` + poster webp (H.264 CRF 24, no audio, +faststart); project.js plays them only while on screen. Use Vimeo (`.pv`) only for long videos with sound.
 Each `figure.pf` carries `--own: w/h` (used on mobile, where rows stack). Pair images of similar shape when building rows.
 Colours: --green #4fff79, --dim #2f9848 (labels, pills, credits). Shared footer now lives in **assets/css/foot.css**.
 All pages were generated from the old Cargo markup by a one-off script (parse → rows): videos (Vimeo/YouTube) are `figure.pf.pv`
