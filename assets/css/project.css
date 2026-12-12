@@ -76,7 +76,7 @@ p { margin: 0; }
   font-family: var(--mono); font-size: max(calc(20 * var(--u)), 11px); line-height: calc(35 * var(--u));
   text-transform: uppercase; color: var(--dim);
 }
-.p-credits p { grid-column: 1 / 7; }
+.p-credits p { grid-column: 1 / 13; }
 
 /* back / next */
 .p-pager {
