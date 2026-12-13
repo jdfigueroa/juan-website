@@ -8,7 +8,7 @@
   var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   var EASE_LEAD = reduce ? 1 : 0.11;   // how fast the front card catches the cursor
-  var EASE_TRAIL = reduce ? 1 : 0.16;  // how fast each card catches the one in front of it
+  var GAP = 0.6;                       // space between images along the trail, as a share of the image width
   var pos = cards.map(function () { return { x: 0, y: 0 }; });
   var order = cards.map(function (_, i) { return i; }); // order[0] = front card
   var mouse = null;          // last pointer position in viewport coords (null = never moved here)
@@ -16,24 +16,31 @@
 
   function size() { var r = cards[0].getBoundingClientRect(); return { w: r.width, h: r.height }; }
 
-  function target(rect, s) {
-    var W = rect.width, H = rect.height, x, y;
+  // positions are kept in screen coordinates, so the trail stays on screen and travels down the page as you scroll
+  function target(rect) {
+    var W = rect.width, x, y, vh = window.innerHeight;
     if (mouse && finePointer) {
-      x = mouse.x - rect.left; y = mouse.y - rect.top;
+      x = mouse.x - rect.left; y = mouse.y;
     } else {
-      // no mouse: drift around the part of the play area that is on screen
-      var t = (performance.now() - t0) / 1000, vh = window.innerHeight;
+      // no mouse: drift around the screen on its own
+      var t = (performance.now() - t0) / 1000;
       x = W / 2 + Math.sin(t * 0.55) * W * 0.3;
-      y = (vh / 2 - rect.top) + Math.sin(t * 0.8 + 1.3) * vh * 0.16;
-      if (reduce) { x = W / 2; y = vh / 2 - rect.top; }
+      y = vh / 2 + Math.sin(t * 0.8 + 1.3) * vh * 0.2;
+      if (reduce) { x = W / 2; y = vh / 2; }
     }
-    // keep the whole card inside the play area
-    x = Math.max(s.w / 2, Math.min(W - s.w / 2, x));
-    y = Math.max(s.h / 2, Math.min(H - s.h / 2, y));
     return { x: x, y: y };
+  }
+  // screen position -> position inside the play area, keeping the whole card inside it
+  function toLocal(p, rect, s) {
+    return {
+      x: Math.max(s.w / 2, Math.min(rect.width - s.w / 2, p.x)),
+      y: Math.max(s.h / 2, Math.min(rect.height - s.h / 2, p.y - rect.top))
+    };
   }
 
   function bringBackToFront() {
+    // the card at the back is "stamped" at the front: it takes the lead card's place and the old lead stays put,
+    // so the images are left along the path every GAP pixels
     var back = order.pop();
     pos[back].x = pos[order[0]].x; pos[back].y = pos[order[0]].y;
     order.unshift(back);
@@ -43,21 +50,22 @@
 
   function frame() {
     if (!running) return;
-    var rect = play.getBoundingClientRect(), s = size(), tg = target(rect, s);
-    if (!placed) { pos.forEach(function (p) { p.x = tg.x; p.y = tg.y; }); placed = true; }
+    var rect = play.getBoundingClientRect(), s = size(), tg = target(rect);
+    if (!placed) {
+      // start as a short diagonal fan so the stack reads as a trail straight away
+      order.forEach(function (ci, k) { pos[ci].x = tg.x - k * s.w * GAP * 0.7; pos[ci].y = tg.y - k * s.w * GAP * 0.35; });
+      placed = true;
+    }
     var lead = pos[order[0]], px = lead.x, py = lead.y;
     lead.x += (tg.x - lead.x) * EASE_LEAD; lead.y += (tg.y - lead.y) * EASE_LEAD;
     travel += Math.hypot(lead.x - px, lead.y - py);
-    if (travel > s.w * 0.45 && !reduce) { travel = 0; bringBackToFront(); }
-    for (var k = 1; k < order.length; k++) {
-      var p = pos[order[k]], q = pos[order[k - 1]];
-      p.x += (q.x - p.x) * EASE_TRAIL; p.y += (q.y - p.y) * EASE_TRAIL;
-    }
+    if (travel > s.w * GAP && !reduce) { travel = 0; bringBackToFront(); }
     for (var i = 0; i < cards.length; i++) {
-      cards[i].style.transform = "translate3d(" + (pos[i].x - s.w / 2).toFixed(1) + "px," + (pos[i].y - s.h / 2).toFixed(1) + "px,0)";
+      var l = toLocal(pos[i], rect, s);
+      cards[i].style.transform = "translate3d(" + (l.x - s.w / 2).toFixed(1) + "px," + (l.y - s.h / 2).toFixed(1) + "px,0)";
     }
     if (hint) {
-      var f = pos[order[0]];
+      var f = toLocal(pos[order[0]], rect, s);
       hint.style.transform = "translate3d(" + (f.x - s.w / 2).toFixed(1) + "px," + (f.y + s.h / 2 + 12).toFixed(1) + "px,0)";
     }
     requestAnimationFrame(frame);

@@ -5,8 +5,13 @@
    first move) it drifts on its own. Click = pop-up with the film playing. */
 .hdi-play {
   position: relative; height: 210vh; margin: 0 var(--side);
-  cursor: pointer; overflow: hidden;
+  cursor: pointer; overflow: clip;
   -webkit-user-select: none; user-select: none;
+}
+/* the "HOW DID I GET HERE?" type stays on screen behind the trail while you scroll through the play area */
+.hdi-bg {
+  position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; pointer-events: none;
+  background: url("../media/hdi-bg.webp") center / 100% auto no-repeat;
 }
 .hdi-card {
   position: absolute; left: 0; top: 0; margin: 0;
