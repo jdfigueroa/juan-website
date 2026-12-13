@@ -8,7 +8,8 @@
   var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   var EASE_LEAD = reduce ? 1 : 0.11;   // how fast the front card catches the cursor
-  var GAP = 0.6;                       // space between images along the trail, as a share of the image width
+  var EASE_TRAIL = reduce ? 1 : 0.1;   // how fast each card catches the one in front (lower = longer trail)
+  var GAP = 0.5;                       // the back image jumps to the front every GAP image-widths of travel
   var pos = cards.map(function () { return { x: 0, y: 0 }; });
   var order = cards.map(function (_, i) { return i; }); // order[0] = front card
   var mouse = null;          // last pointer position in viewport coords (null = never moved here)
@@ -39,8 +40,7 @@
   }
 
   function bringBackToFront() {
-    // the card at the back is "stamped" at the front: it takes the lead card's place and the old lead stays put,
-    // so the images are left along the path every GAP pixels
+    // the card at the back jumps to the front (to the lead card's place), so the images keep cycling
     var back = order.pop();
     pos[back].x = pos[order[0]].x; pos[back].y = pos[order[0]].y;
     order.unshift(back);
@@ -60,6 +60,12 @@
     lead.x += (tg.x - lead.x) * EASE_LEAD; lead.y += (tg.y - lead.y) * EASE_LEAD;
     travel += Math.hypot(lead.x - px, lead.y - py);
     if (travel > s.w * GAP && !reduce) { travel = 0; bringBackToFront(); }
+    // every other card eases toward the one in front of it: the trail stretches out while you move
+    // and gathers back into a stack when you stop
+    for (var k = 1; k < order.length; k++) {
+      var p = pos[order[k]], q = pos[order[k - 1]];
+      p.x += (q.x - p.x) * EASE_TRAIL; p.y += (q.y - p.y) * EASE_TRAIL;
+    }
     for (var i = 0; i < cards.length; i++) {
       var l = toLocal(pos[i], rect, s);
       cards[i].style.transform = "translate3d(" + (l.x - s.w / 2).toFixed(1) + "px," + (l.y - s.h / 2).toFixed(1) + "px,0)";

@@ -11,7 +11,8 @@
 /* the "HOW DID I GET HERE?" type stays on screen behind the trail while you scroll through the play area */
 .hdi-bg {
   position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; pointer-events: none;
-  background: url("../media/hdi-bg.webp") center / 100% auto no-repeat;
+  box-sizing: border-box; padding: max(calc(90 * var(--u)), 64px) 0 max(calc(40 * var(--u)), 24px);
+  background: url("../media/hdi-bg.webp") center / contain no-repeat content-box;   /* always the whole image, never cropped */
 }
 .hdi-card {
   position: absolute; left: 0; top: 0; margin: 0;
