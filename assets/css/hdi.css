@@ -1,0 +1,41 @@
+/* How Did I Get Here — image trail + video pop-up (only loaded on work/how-did-i-get-here.html).
+   A tall play area after the text: a stack of images follows the cursor with a soft lag (each card trails the
+   one in front), the back card jumps to the front every so often so the images keep cycling, and because the
+   stack is placed in page space it travels down the page as you scroll. Without a mouse (touch, or before the
+   first move) it drifts on its own. Click = pop-up with the film playing. */
+.hdi-play {
+  position: relative; height: 210vh; margin: 0 var(--side);
+  cursor: pointer; overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+}
+.hdi-card {
+  position: absolute; left: 0; top: 0; margin: 0;
+  width: calc(400 * var(--u)); aspect-ratio: 1; min-width: 150px;
+  transform: translate3d(-200%, -200%, 0); /* hidden until the first frame places it */
+  pointer-events: none;
+}
+.hdi-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hdi-hint {
+  position: absolute; left: 0; top: 0; z-index: 100; pointer-events: none;
+  font-family: var(--mono); font-size: max(calc(18 * var(--u)), 11px); line-height: 1; text-transform: uppercase;
+  color: var(--green); background: var(--bg); border: 1px solid var(--green); border-radius: 999px;
+  padding: calc(10 * var(--u)) calc(18 * var(--u)); white-space: nowrap;
+  transform: translate3d(-200%, -200%, 0);
+}
+html.mobile .hdi-play { height: 150vh; margin: 0 var(--side); }
+
+/* pop-up */
+.hdi-modal {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  background: rgba(14, 15, 14, .96); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s;
+}
+.hdi-modal.open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.hdi-frame { width: min(82vh, 90vw); aspect-ratio: 1; background: #000; }
+.hdi-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.hdi-close {
+  position: absolute; top: calc(24 * var(--u) + 8px); right: var(--side);
+  font-family: var(--mono); font-size: max(calc(18 * var(--u)), 12px); text-transform: uppercase;
+  color: var(--green); background: none; border: 1px solid var(--green); border-radius: 999px;
+  padding: calc(10 * var(--u)) calc(20 * var(--u)); cursor: pointer;
+}
+html.hdi-lock { overflow: hidden; }
