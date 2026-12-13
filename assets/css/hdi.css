@@ -4,13 +4,13 @@
    stack is placed in page space it travels down the page as you scroll. Without a mouse (touch, or before the
    first move) it drifts on its own. Click = pop-up with the film playing. */
 .hdi-play {
-  position: relative; height: 210vh; margin: 0 var(--side);
+  position: relative; height: 100vh; margin: 0 var(--side);
   cursor: pointer; overflow: clip;
   -webkit-user-select: none; user-select: none;
 }
-/* the "HOW DID I GET HERE?" type stays on screen behind the trail while you scroll through the play area */
+/* the "HOW DID I GET HERE?" type fills the play area (one screen tall) behind the trail */
 .hdi-bg {
-  position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; pointer-events: none;
+  position: absolute; inset: 0; pointer-events: none;
   box-sizing: border-box; padding: max(calc(90 * var(--u)), 64px) 0 max(calc(40 * var(--u)), 24px);
   background: url("../media/hdi-bg.webp") center / contain no-repeat content-box;   /* always the whole image, never cropped */
 }
@@ -26,7 +26,7 @@
   font-size: max(calc(22 * var(--u)), 14px); line-height: 1; color: var(--green);
   transform: translate3d(-200%, -200%, 0);
 }
-html.mobile .hdi-play { height: 150vh; margin: 0 var(--side); }
+html.mobile .hdi-play { height: 80vh; margin: 0 var(--side); }
 
 /* pop-up */
 .hdi-modal {
