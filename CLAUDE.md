@@ -40,7 +40,7 @@ with a smoothed follow (RANGE 0.08, EASE 0.085, no scaling); hover zoom+blur is 
 (1.2s cubic-bezier(.22,1,.36,1)), so they never fight. Cards rise in (`html.motion` + `.in-view`).
 Footer landing (same file): when scrolling down stops with the footer partly shown (<85% hidden), glide to the
 bottom (easeInOutCubic, 450–900ms; cancelled by wheel/touch/keys). Hero is `.hero.clip` (fixed img clipped by
-`clip-path: inset(0)`, revealed/covered while scrolling). Off with prefers-reduced-motion. Card markup: `.frame > .pan > img` + `.burst`.
+`clip-path: inset(0)`, revealed/covered while scrolling). Off with prefers-reduced-motion. Card markup: `.frame > .pan > img` + `.burst`. A card can hold a muted loop instead (`.frame > .pan > video`, Uniqlo = uq-swirl-hand-card.mp4); home-anim.js plays card videos only while on screen.
 Clock format supports {h12} and {ampm}. Waiting on Favorit Pro Medium/Light and Favorit Mono Bold
 files — only the Book trials exist, so weights 300/500/700 render as Book for now.
 

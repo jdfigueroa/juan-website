@@ -107,3 +107,16 @@
     });
   });
 })();
+
+/* Card videos (e.g. Uniqlo): muted loops that play only while on screen */
+(function () {
+  var vids = Array.prototype.slice.call(document.querySelectorAll(".frame video"));
+  if (!vids.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var v = en.target;
+      if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+  }, { threshold: 0.01 });
+  vids.forEach(function (v) { v.muted = true; io.observe(v); });
+})();
